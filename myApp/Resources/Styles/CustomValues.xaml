@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ROUTE NAMES -->
+    <x:String x:Key="RouteRoot">//createOrder</x:String>
+    <x:String x:Key="RouteCreateOrder">//createOrder</x:String>
+    <x:String x:Key="RouteInventory">inventory</x:String>
+    <x:String x:Key="RouteProducts">products</x:String>
+    <x:String x:Key="RouteAddInventory">addInventory</x:String>
+    <x:String x:Key="RouteAddProduct">addProduct</x:String>
+
+    <!-- APP COLORS -->
+    <Color x:Key="PrimaryBlue">#002347</Color>
+    <Color x:Key="SecondaryBlue">#003F7D</Color>
+    <Color x:Key="PrimaryOrange">#FF5003</Color>
+    <Color x:Key="SecondaryOrange">#FF8E00</Color>
+    
+
+    <!-- TAB BAR -->
+    <x:Double x:Key="TabBarHeight">60</x:Double>
+    <Thickness x:Key="TabBarPadding">15,0</Thickness>
+    <x:Double x:Key="TabBarItemSpacing">4</x:Double>
+    <x:Double x:Key="TabBarItemPadding">10</x:Double>
+    <x:Double x:Key="TabBarItemImageHeight">24</x:Double>
+    <x:Double x:Key="TabBarItemImageWidth">24</x:Double>
+    <Color x:Key="TabBarItemLabelTextColor">Black</Color>
+
+    <!-- TABLE -->
+    <Thickness x:Key="TableHeaderBorderMargin">0,0,0,10</Thickness>
+    <Thickness x:Key="TableMargin">10,0,10,10</Thickness>
+
+</ResourceDictionary>
