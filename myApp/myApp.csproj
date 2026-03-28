@@ -66,9 +66,25 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.5" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.50" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.5" />
-		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Views\AddInventoryView.xaml.cs">
+	    <DependentUpon>AddInventoryView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\AddProductView.xaml.cs">
+	    <DependentUpon>AddProductView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\InventoryView.xaml.cs">
+	    <DependentUpon>InventoryView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\ProductsView.xaml.cs">
+	    <DependentUpon>ProductsView.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -78,16 +94,22 @@
 	  <MauiXaml Update="Resources\Styles\CustomValues.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\AddInventory.xaml">
+	  <MauiXaml Update="Views\AddInventoryView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\AddProductView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\CreateOrder.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\Inventory.xaml">
+	  <MauiXaml Update="Views\InventoryView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\Products.xaml">
+	  <MauiXaml Update="Views\ProductDetialsView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\ProductsView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>

@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using myApp.Data;
+using myApp.ProductDetialsViewModel;
+using myApp.Views;
 
 namespace myApp
 {
@@ -16,7 +18,13 @@ namespace myApp
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            builder.Services.AddSingleton<InventoryDatabase>();
+            builder.Services.AddDbContext<AppDbContext>();
+
+            // Register ViewModel as a Singleton
+            builder.Services.AddTransient<ProductDetailsViewModel>();
+
+            // Register the View (Page)
+            builder.Services.AddTransient<ProductDetialsView>();
 
 #if DEBUG
             builder.Logging.AddDebug();

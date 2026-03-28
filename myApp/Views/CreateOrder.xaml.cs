@@ -1,12 +1,16 @@
 using myApp.Controls;
+using myApp.Data;
 
 namespace myApp.Views;
 
 public partial class CreateOrder : TabBarPage
 {
-	public CreateOrder()
+    private readonly AppDbContext _context;
+    public CreateOrder(AppDbContext context)
 	{
 		InitializeComponent();
-        BindingContext = new Models.AllInventory(true);
+        _context = context;
+
+        inventoryCollection.ItemsSource = _context.Inventory.ToList();
     }
 }

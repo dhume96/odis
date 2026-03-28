@@ -3,15 +3,15 @@ using myApp.Data;
 
 namespace myApp.Views;
 
-public partial class AddInventory : TabBarPage
+public partial class AddInventoryView : TabBarPage
 {
-    InventoryDatabase database;
+    private readonly AppDbContext _context;
 
-    public AddInventory(InventoryDatabase inventoryDatabase)
+    public AddInventoryView(AppDbContext context)
 	{
 		InitializeComponent();
-        database = inventoryDatabase;
-	}
+        _context = context;
+    }
 
     async void navigateBack(object sender, EventArgs e)
     {
@@ -38,7 +38,8 @@ public partial class AddInventory : TabBarPage
             return;
         }
 
-        await database.SaveItemAsync(new Models.Inventory(code, name, description, double.Parse(price), int.Parse(quantity)));
+        _context.Inventory.Add(new Models.Inventory(code, name, description, double.Parse(price), int.Parse(quantity)));
+        await _context.SaveChangesAsync();
         await DisplayAlertAsync("Success", $"Added {name}!", "OK");
         navigateBack(null, null);
     }

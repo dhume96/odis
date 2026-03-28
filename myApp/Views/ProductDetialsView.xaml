@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls:TabBarPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:myApp.Controls"
+             x:Class="myApp.Views.ProductDetialsView"
+             xmlns:viewModels="clr-namespace:myApp.ProductDetialsViewModel"
+             ControlTemplate="{StaticResource TabBarTemplate}">
+    <controls:TabBarPage.Content>
+        <Grid ColumnDefinitions="5*,2*" RowDefinitions="*">
+            <!-- FIRST COLUMN -->
+            <Border Stroke="White" StrokeThickness="1" Grid.Column="0" Margin="0,5,5,5">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Margin="10">
+                    <Label Text="{Binding Product.Name}" FontAttributes="Bold" Margin="0,0,0,10" HorizontalTextAlignment="Center"/>
+                    <CollectionView Grid.Column="0"
+                                    x:Name="inventoryCollection"
+                                    SelectionMode="Single">
+
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="2"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.Header>
+                            <Border Stroke="LightGray" StrokeThickness="1" Margin="0,0,0,5">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="15" />
+                                </Border.StrokeShape>
+                                <Grid ColumnDefinitions="1*,2*,4*,1*" BackgroundColor="{StaticResource PrimaryOrange}" Padding="8" >
+                                    <Label Text="#" Grid.Column="0"/>
+                                    <Label Text="Name" Grid.Column="1"/>
+                                    <Label Text="Description" Grid.Column="2"/>
+                                    <Label Text="Add" Grid.Column="3"/>
+                                </Grid>
+                            </Border>
+                        </CollectionView.Header>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Stroke="LightGray" StrokeThickness="1">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="15" />
+                                    </Border.StrokeShape>
+                                    <Grid ColumnDefinitions="1*,2*,4*,1*" Padding="8">
+                                        <Label Text="{Binding Code}" Grid.Column="0"/>
+                                        <Label Text="{Binding Name}" Grid.Column="1"/>
+                                        <Label Text="{Binding Description}" Grid.Column="2"/>
+                                        <Button Text="Add" Grid.Column="3"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SECOND COLUMN -->
+            <Border  Stroke="White" StrokeThickness="1" Grid.Column="1" Margin="0,5,5,5">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="10" Padding="20">
+                    <Label Text="{Binding Inventory.Code}" Grid.Column="0"/>
+                    <Label Text="{Binding Inventory.Name}" Grid.Column="1"/>
+                    <Label Text="{Binding Quantity}" Grid.Column="2"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </controls:TabBarPage.Content>
+</controls:TabBarPage>

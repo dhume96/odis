@@ -6,9 +6,11 @@ namespace myApp
     {
         public AppShell()
         {
-            Routing.RegisterRoute("inventory", typeof(Inventory));
-            Routing.RegisterRoute("products", typeof(Products));
-            Routing.RegisterRoute("addInventory", typeof(AddInventory));
+            Routing.RegisterRoute("inventory", typeof(InventoryView));
+            Routing.RegisterRoute("products", typeof(ProductsView));
+            Routing.RegisterRoute("addInventory", typeof(AddInventoryView));
+            Routing.RegisterRoute("addProduct", typeof(AddProductView));
+            Routing.RegisterRoute("viewProduct", typeof(ProductDetialsView));
             InitializeComponent();
         }
     }

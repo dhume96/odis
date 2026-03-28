@@ -9,6 +9,7 @@
     <x:String x:Key="RouteProducts">products</x:String>
     <x:String x:Key="RouteAddInventory">addInventory</x:String>
     <x:String x:Key="RouteAddProduct">addProduct</x:String>
+    <x:String x:Key="RouteViewProduct">viewProduct</x:String>
 
     <!-- APP COLORS -->
     <Color x:Key="PrimaryBlue">#002347</Color>

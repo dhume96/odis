@@ -4,15 +4,16 @@ using System.Diagnostics;
 
 namespace myApp.Views;
 
-public partial class Inventory : TabBarPage
+public partial class InventoryView : TabBarPage
 {
-	public Inventory(InventoryDatabase inventoryDatabase)
+    private readonly AppDbContext _context;
+    public InventoryView(AppDbContext context)
 	{
-        Debug.WriteLine("*******************");
-        Debug.WriteLine(FileSystem.AppDataDirectory);
         InitializeComponent();
-		BindingContext = new Models.AllInventory(inventoryDatabase);
-	}
+        _context = context;
+
+        inventoryCollection.ItemsSource = _context.Inventory.ToList();
+    }
 
     async void navigateToAddInventory(object sender, EventArgs e)
     {
