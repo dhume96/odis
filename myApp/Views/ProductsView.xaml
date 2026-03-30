@@ -5,9 +5,16 @@
              x:Class="myApp.Views.ProductsView"
              ControlTemplate="{StaticResource TabBarTemplate}">
     <controls:TabBarPage.Content>
-        <Grid RowDefinitions="1*,6*,1*">
+        <Grid RowDefinitions="auto,auto,*,auto">
             <Label Grid.Column="0" Text="Products" FontSize="24" HorizontalOptions="Center" Margin="0,20,0,0"/>
-            <CollectionView Grid.Row="1"
+            <SearchBar Grid.Row="1"
+                        Placeholder="Search Products..." 
+                        SearchButtonPressed="OnSearch"
+                        TextChanged="OnSearch"
+                        Margin="150,20,150,10"
+                        BackgroundColor="LightGray"
+                        TextColor="Black"/>
+            <CollectionView Grid.Row="2"
                             x:Name="productsCollection"
                             Margin="{StaticResource TableMargin}"
                             SelectionMode="Single">
@@ -50,12 +57,12 @@
                 </CollectionView.ItemTemplate>
 
             </CollectionView>
-            <Button Grid.Row="2"
+            <Button Grid.Row="3"
                     Text="Add Product"
                     Clicked="navigateToAddProduct"
                     WidthRequest="130"
                     HorizontalOptions="End"
-                    Margin="0,0,15,0"
+                    Margin="0,0,15,10"
                     HeightRequest="40"
                     BackgroundColor="{StaticResource SecondaryOrange}"/>
         </Grid>

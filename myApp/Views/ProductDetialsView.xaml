@@ -6,67 +6,85 @@
              xmlns:viewModels="clr-namespace:myApp.ProductDetialsViewModel"
              ControlTemplate="{StaticResource TabBarTemplate}">
     <controls:TabBarPage.Content>
-        <Grid ColumnDefinitions="5*,2*" RowDefinitions="*">
-            <!-- FIRST COLUMN -->
-            <Border Stroke="White" StrokeThickness="1" Grid.Column="0" Margin="0,5,5,5">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10" />
-                </Border.StrokeShape>
-                <VerticalStackLayout Margin="10">
-                    <Label Text="{Binding Product.Name}" FontAttributes="Bold" Margin="0,0,0,10" HorizontalTextAlignment="Center"/>
-                    <CollectionView Grid.Column="0"
-                                    x:Name="inventoryCollection"
-                                    SelectionMode="Single">
+        <Grid RowDefinitions="Auto, *" Margin="10,0,5,5">
+            <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" Margin="0,10,0,10">
+                <Button Grid.Column="0"
+                    Text="Back"
+                    Clicked="navigateBack"
+                    BackgroundColor="Red"
+                    HorizontalOptions="Start"
+                    WidthRequest="130" />
 
-                        <CollectionView.ItemsLayout>
-                            <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="2"/>
-                        </CollectionView.ItemsLayout>
+                <Label Grid.Column="1" Text="{Binding Product.Name}" FontAttributes="Bold" FontSize="24" HorizontalOptions="Center" Margin="0,10,0,0" />
 
-                        <CollectionView.Header>
-                            <Border Stroke="LightGray" StrokeThickness="1" Margin="0,0,0,5">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="15" />
-                                </Border.StrokeShape>
-                                <Grid ColumnDefinitions="1*,2*,4*,1*" BackgroundColor="{StaticResource PrimaryOrange}" Padding="8" >
-                                    <Label Text="#" Grid.Column="0"/>
-                                    <Label Text="Name" Grid.Column="1"/>
-                                    <Label Text="Description" Grid.Column="2"/>
-                                    <Label Text="Add" Grid.Column="3"/>
-                                </Grid>
-                            </Border>
-                        </CollectionView.Header>
+                <!-- Empty third column to maintain balance for true centering -->
+                <BoxView Grid.Column="2" WidthRequest="40" Color="Transparent" />
+            </Grid>
+            <Grid  Grid.Row="1" ColumnDefinitions="5*,2*" RowDefinitions="*">
+                <!-- FIRST COLUMN -->
+                <Border Stroke="White" StrokeThickness="1" Grid.Column="0" Margin="0,5,5,5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Margin="10">
+                        <CollectionView Grid.Column="0"
+                            x:Name="inventoryCollection"
+                            SelectionMode="Single"
+                            ItemsSource="{Binding Product.ProductInventory}">
 
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate>
-                                <Border Stroke="LightGray" StrokeThickness="1">
+                            <CollectionView.ItemsLayout>
+                                <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="2"/>
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.Header>
+                                <Border Stroke="LightGray" StrokeThickness="1" Margin="0,0,0,5">
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="15" />
                                     </Border.StrokeShape>
-                                    <Grid ColumnDefinitions="1*,2*,4*,1*" Padding="8">
-                                        <Label Text="{Binding Code}" Grid.Column="0"/>
-                                        <Label Text="{Binding Name}" Grid.Column="1"/>
-                                        <Label Text="{Binding Description}" Grid.Column="2"/>
-                                        <Button Text="Add" Grid.Column="3"/>
+                                    <Grid ColumnDefinitions="1*,1*,2*,3*,1*" BackgroundColor="{StaticResource PrimaryOrange}" Padding="8" >
+                                        <Label Text="Qty" Grid.Column="0"/>
+                                        <Label Text="#" Grid.Column="1"/>
+                                        <Label Text="Name" Grid.Column="2"/>
+                                        <Label Text="Description" Grid.Column="3"/>
+                                        <Label Text="Price" Grid.Column="4"/>
                                     </Grid>
                                 </Border>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-                </VerticalStackLayout>
-            </Border>
+                            </CollectionView.Header>
 
-            <!-- SECOND COLUMN -->
-            <Border  Stroke="White" StrokeThickness="1" Grid.Column="1" Margin="0,5,5,5">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10" />
-                </Border.StrokeShape>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Stroke="LightGray" StrokeThickness="1">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="15" />
+                                        </Border.StrokeShape>
+                                        <Grid ColumnDefinitions="1*,1*,2*,3*,1*" Padding="8">
+                                            <Label Text="{Binding Quantity}" Grid.Column="0"/>
+                                            <Label Text="{Binding Inventory.Code}" Grid.Column="1"/>
+                                            <Label Text="{Binding Inventory.Name}" Grid.Column="2"/>
+                                            <Label Text="{Binding Inventory.Description}" Grid.Column="3"/>
+                                            <Label Text="{Binding Inventory.Price}" Grid.Column="4"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
 
-                <VerticalStackLayout Spacing="10" Padding="20">
-                    <Label Text="{Binding Inventory.Code}" Grid.Column="0"/>
-                    <Label Text="{Binding Inventory.Name}" Grid.Column="1"/>
-                    <Label Text="{Binding Quantity}" Grid.Column="2"/>
-                </VerticalStackLayout>
-            </Border>
+                <!-- SECOND COLUMN -->
+                <Border  Stroke="White" StrokeThickness="1" Grid.Column="1" Margin="0,5,5,5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="10" Padding="20">
+                        <Button Text="{Binding Product.Code, StringFormat='Code: {0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
+                        <Button Text="{Binding Product.Name, StringFormat='Name: {0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
+                        <Button Text="{Binding Product.Description, StringFormat='Description: {0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
+                        <Button Text="{Binding Product.Price, StringFormat='Price: ₡{0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
         </Grid>
     </controls:TabBarPage.Content>
 </controls:TabBarPage>

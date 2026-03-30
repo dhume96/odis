@@ -41,12 +41,43 @@ public partial class AddProductView : TabBarPage
             ProductInventory.Add(new ProductInventory { Inventory = inventory, Quantity = 1 });
         }
     }
-    private async void OnProductAddClicked(object sender, EventArgs e)
+
+    private async void OnRemoveProductClicked(object sender, EventArgs e)
+    {
+        var button = (Button)sender;
+        var productToRemove = (ProductInventory)button.BindingContext;
+        bool exists = ProductInventory.Any(pi => pi.Inventory.Code == productToRemove.Inventory.Code);
+        if (exists)
+        {
+            var foundProduct = ProductInventory.FirstOrDefault(p => p.Inventory.Code == productToRemove.Inventory.Code);
+            if (foundProduct is not null)
+            {
+                if (foundProduct.Quantity == 1)
+                {
+                    ProductInventory.Remove(foundProduct);
+                }
+                else
+                {
+                    foundProduct.Quantity--;
+                }
+            }
+        }
+    }
+    private async void OnCreateProductClicked(object sender, EventArgs e)
     {
         string code = CodeEntry.Text;
         string name = NameEntry.Text;
         string description = DescriptionEntry.Text;
         string price = PriceEntry.Text;
+
+        if (string.IsNullOrWhiteSpace(code) ||
+            string.IsNullOrWhiteSpace(name) ||
+            string.IsNullOrWhiteSpace(description) ||
+            string.IsNullOrWhiteSpace(price))
+        {
+            await DisplayAlertAsync("Error", "Please fill in all the blanks", "OK");
+            return;
+        }
 
         var newProduct = new Product { Code = code, Name = name, Description = description, Price = Double.Parse(price), ProductInventory = ProductInventory.ToList() };
         _context.Products.Add(newProduct);
