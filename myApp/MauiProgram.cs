@@ -22,9 +22,13 @@ namespace myApp
 
             // Register ViewModel as a Singleton
             builder.Services.AddTransient<ProductDetailsViewModel>();
-
             // Register the View (Page)
             builder.Services.AddTransient<ProductDetialsView>();
+
+            // Register ViewModel as a Singleton
+            builder.Services.AddTransient<CreateOrderViewModel>();
+            // Register the View (Page)
+            builder.Services.AddTransient<CreateOrderView>();
 
 #if DEBUG
             builder.Logging.AddDebug();

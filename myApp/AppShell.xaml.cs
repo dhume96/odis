@@ -11,6 +11,7 @@ namespace myApp
             Routing.RegisterRoute("addInventory", typeof(AddInventoryView));
             Routing.RegisterRoute("addProduct", typeof(AddProductView));
             Routing.RegisterRoute("viewProduct", typeof(ProductDetialsView));
+            Routing.RegisterRoute("clientSelection", typeof(ClientSelectionView));
             InitializeComponent();
         }
     }

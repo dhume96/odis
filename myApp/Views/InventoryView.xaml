@@ -12,7 +12,6 @@
                     SearchButtonPressed="OnSearch"
                     TextChanged="OnSearch"
                     Margin="150,20,150,10"
-                    BackgroundColor="LightGray"
                     TextColor="Black"/>
             <CollectionView Grid.Row="2"
                             x:Name="inventoryCollection"
@@ -27,9 +26,9 @@
                 <CollectionView.Header>
                     <Border Stroke="LightGray" StrokeThickness="1" Margin="{StaticResource TableHeaderBorderMargin}">
                         <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="15" />
+                            <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
-                        <Grid ColumnDefinitions="*,*,*,*,*" BackgroundColor="{StaticResource PrimaryOrange}" Padding="10" >
+                        <Grid ColumnDefinitions="*,*,*,*,*" BackgroundColor="{StaticResource SecondaryMain}" Padding="10" >
                             <Label Text="Code" Grid.Column="0"/>
                             <Label Text="Name" Grid.Column="1"/>
                             <Label Text="Description" Grid.Column="2"/>
@@ -64,7 +63,8 @@
                     HorizontalOptions="End"
                     Margin="0,0,15,10"
                     HeightRequest="40"
-                    BackgroundColor="{StaticResource SecondaryOrange}"/>
+                    BackgroundColor="{StaticResource PrimaryOrange}"
+                    Opacity="0.8"/>
         </Grid>
     </controls:TabBarPage.Content>
 </controls:TabBarPage>

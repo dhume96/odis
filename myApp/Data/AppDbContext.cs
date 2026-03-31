@@ -2,6 +2,7 @@
 using myApp.Models;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 
 namespace myApp.Data
@@ -13,6 +14,7 @@ namespace myApp.Data
         public DbSet<Order> Order { get; set; }
         public DbSet<ProductInventory> ProductInventory { get; set; }
         public DbSet<OrderProduct> OrderProduct { get; set; }
+        public DbSet<Client> Clients { get; set; }
 
         public AppDbContext()
         {
@@ -45,6 +47,11 @@ namespace myApp.Data
 
             modelBuilder.Entity<ProductInventory>()
                 .HasKey(pi => new { pi.ProductId, pi.InventoryId });
+
+            modelBuilder.Entity<Client>()
+                .HasMany(e => e.Orders)
+                .WithOne(e => e.Client)
+                .HasForeignKey(e => e.ClientId);
         }
     }
 }

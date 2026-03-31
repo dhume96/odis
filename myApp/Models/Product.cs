@@ -14,11 +14,4 @@ public class Product
     public List<Order> Order { get; set; } = [];
     public List<OrderProduct> OrderProduct { get; set; } = [];
     public Product() { }
-    public Product(string code, string name, string description, double price)
-    {
-        Code = code;
-        Name = name;
-        Description = description;
-        Price = price;
-    }
 }

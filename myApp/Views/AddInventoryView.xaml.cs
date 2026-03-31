@@ -1,5 +1,6 @@
 using myApp.Controls;
 using myApp.Data;
+using myApp.Models;
 
 namespace myApp.Views;
 
@@ -38,7 +39,7 @@ public partial class AddInventoryView : TabBarPage
             return;
         }
 
-        _context.Inventory.Add(new Models.Inventory(code, name, description, double.Parse(price), int.Parse(quantity)));
+        _context.Inventory.Add(new Inventory { Code=code, Name=name, Description=description, Price=double.Parse(price), Quantity=int.Parse(quantity) });
         await _context.SaveChangesAsync();
         await DisplayAlertAsync("Success", $"Added {name}!", "OK");
         navigateBack(null, null);

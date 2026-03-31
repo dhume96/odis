@@ -17,7 +17,7 @@ public partial class ProductsView : TabBarPage
 		InitializeComponent();
         _context = context;
 
-        AllProducts = _context.Products.ToList();
+        AllProducts = _context.Products.Include(p => p.ProductInventory).Include(p => p.Inventory).ToList();
         ProductsCollectionList = new ObservableCollection<Product>(AllProducts);
         productsCollection.ItemsSource = ProductsCollectionList;
     }

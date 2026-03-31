@@ -4,44 +4,44 @@
              xmlns:controls="clr-namespace:myApp.Controls"
              x:Class="myApp.Controls.TabBarPage"
              x:DataType="controls:TabBarPage"
-             BackgroundColor="{StaticResource PrimaryBlue}">
+             BackgroundColor="{StaticResource PrimaryMain}">
     <ContentPage.Resources>
         <ControlTemplate x:Key="TabBarTemplate">
             <Grid RowDefinitions="*,Auto">
                 <ContentPresenter Grid.Row="0" />
                 <Border Grid.Row="1"
-                BackgroundColor="{StaticResource Secondary}"
-                HeightRequest="{StaticResource TabBarHeight}"
-                Opacity="0.5"
-                Padding="{StaticResource TabBarPadding}" 
-                StrokeThickness="0">
+                        BackgroundColor="#a5b4fc"
+                        HeightRequest="{StaticResource TabBarHeight}"
+                        Opacity="0.4"
+                        Padding="{StaticResource TabBarPadding}" 
+                        StrokeThickness="0">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="5" />
                     </Border.StrokeShape>
                 </Border>
                 <FlexLayout Direction="Row"
                     Grid.Row="1"
-            JustifyContent="SpaceAround"
-            AlignItems="Center">
+                    JustifyContent="SpaceAround"
+                    AlignItems="Center">
                     <VerticalStackLayout Spacing="{StaticResource TabBarItemSpacing}" Padding="{StaticResource TabBarItemPadding}">
                         <VerticalStackLayout.GestureRecognizers>
                             <TapGestureRecognizer Tapped="NavigateTo" CommandParameter="{StaticResource RouteCreateOrder}" />
                         </VerticalStackLayout.GestureRecognizers>
-                        <Image Source="inventory.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
+                        <Image Source="order.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
                         <Label Text="{TemplateBinding CreateOrderText}" HorizontalOptions="Center" FontSize="12" TextColor="{StaticResource TabBarItemLabelTextColor}" />
                     </VerticalStackLayout>
                     <VerticalStackLayout Spacing="{StaticResource TabBarItemSpacing}" Padding="{StaticResource TabBarItemPadding}">
                         <VerticalStackLayout.GestureRecognizers>
                             <TapGestureRecognizer Tapped="NavigateTo" CommandParameter="{StaticResource RouteInventory}" />
                         </VerticalStackLayout.GestureRecognizers>
-                        <Image Source="home.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
+                        <Image Source="inventory.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
                         <Label Text="{TemplateBinding InventoryText}" HorizontalOptions="Center" FontSize="12" TextColor="{StaticResource TabBarItemLabelTextColor}" />
                     </VerticalStackLayout>
                     <VerticalStackLayout Spacing="{StaticResource TabBarItemSpacing}" Padding="{StaticResource TabBarItemPadding}">
                         <VerticalStackLayout.GestureRecognizers>
                             <TapGestureRecognizer Tapped="NavigateTo" CommandParameter="{StaticResource RouteProducts}" />
                         </VerticalStackLayout.GestureRecognizers>
-                        <Image Source="home.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
+                        <Image Source="products.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
                         <Label Text="{TemplateBinding ProductsText}" HorizontalOptions="Center" FontSize="12" TextColor="{StaticResource TabBarItemLabelTextColor}" />
                     </VerticalStackLayout>
                 </FlexLayout>

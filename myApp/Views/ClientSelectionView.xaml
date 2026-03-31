@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls:TabBarPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:myApp.Controls"
+             x:Class="myApp.Views.ClientSelectionView"
+             ControlTemplate="{StaticResource TabBarTemplate}">
+    <controls:TabBarPage.Content>
+        <Grid RowDefinitions="auto,auto,*,auto">
+            <Label Grid.Row="0" Text="Inventory" FontSize="24" HorizontalOptions="Center" Margin="0,20,0,0"/>
+            <SearchBar Grid.Row="1"
+                    Placeholder="Search Inventory..." 
+                    SearchButtonPressed="OnSearch"
+                    TextChanged="OnSearch"
+                    Margin="150,20,150,10"
+                    TextColor="Black"/>
+            <CollectionView Grid.Row="2"
+                            x:Name="ClientsCollection"
+                            Margin="{StaticResource TableMargin}"
+                            SelectionMode="Single">
+
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical"
+                                    VerticalItemSpacing="2" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.Header>
+                    <Border Stroke="LightGray" StrokeThickness="1" Margin="{StaticResource TableHeaderBorderMargin}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,*,*,*,*,*" BackgroundColor="{StaticResource SecondaryMain}" Padding="10" >
+                            <Label Text="Cedula" Grid.Column="0"/>
+                            <Label Text="First Name" Grid.Column="1"/>
+                            <Label Text="Last Name" Grid.Column="2"/>
+                            <Label Text="Email" Grid.Column="3"/>
+                            <Label Text="Phone Number" Grid.Column="4"/>
+                            <Label Text="Select" Grid.Column="5"/>
+                        </Grid>
+                    </Border>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="LightGray" StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,*,*,*,*,*" Padding="20">
+                                <Label Text="{Binding Cedula}" Grid.Column="0"/>
+                                <Label Text="{Binding FirstName}" Grid.Column="1"/>
+                                <Label Text="{Binding LastName}" Grid.Column="2"/>
+                                <Label Text="{Binding Email}" Grid.Column="3"/>
+                                <Label Text="{Binding PhoneNumber}" Grid.Column="4"/>
+                                <Button ImageSource="check.png" Grid.Column="5" Clicked="SelectClient" MinimumHeightRequest="45" MaximumHeightRequest="45" WidthRequest="60" HorizontalOptions="Start" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+            <Button Grid.Row="3"
+                    Text="Cancel"
+                    Clicked="CancelSelection"
+                    WidthRequest="130"
+                    HorizontalOptions="Center"
+                    Margin="0,0,15,10"
+                    HeightRequest="40"
+                    BackgroundColor="{StaticResource PrimaryOrange}"/>
+        </Grid>
+    </controls:TabBarPage.Content>
+</controls:TabBarPage>

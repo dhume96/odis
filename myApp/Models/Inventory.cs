@@ -13,12 +13,4 @@ public class Inventory
     public List<Product> Product { get; } = [];
     public List<ProductInventory> ProductInventory { get; } = [];
     public Inventory() { }
-    public Inventory(string code, string name, string description, double price, int quantity)
-    {
-        Code = code;
-        Name = name;
-        Description = description;
-        Price = price;
-        Quantity = quantity;
-    }
 }

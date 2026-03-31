@@ -21,16 +21,10 @@ public class Order
     public string ClientName { get; set; }
     public List<Product> Products { get; set; } = [];
     public List<OrderProduct> OrderProduct { get; set; } = [];
+    public int ClientId { get; set; }
+    public Client Client { get; set; } = null!;
     public double Total { get; set; }
     public PaymentMethod PaymentMethod { get; set; }
     public OrderStatus Status { get; set; }
     public Order() { }
-    public Order(string orderNumber, string clientName, PaymentMethod paymentMethod, OrderStatus status, double total)
-    {
-        OrderNumber = orderNumber;
-        ClientName = clientName;
-        Total = total;
-        PaymentMethod = paymentMethod;
-        Status = status;
-    }
 }

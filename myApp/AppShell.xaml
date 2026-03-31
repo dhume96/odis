@@ -6,6 +6,6 @@
     xmlns:views="clr-namespace:myApp.Views"
     Title="myApp">
 
-    <ShellContent Route="createOrder" ContentTemplate="{DataTemplate views:CreateOrder}" />
+    <ShellContent Route="createOrder" ContentTemplate="{DataTemplate views:CreateOrderView}" />
 
 </Shell>

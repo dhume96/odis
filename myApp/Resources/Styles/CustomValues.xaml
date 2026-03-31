@@ -10,16 +10,20 @@
     <x:String x:Key="RouteAddInventory">addInventory</x:String>
     <x:String x:Key="RouteAddProduct">addProduct</x:String>
     <x:String x:Key="RouteViewProduct">viewProduct</x:String>
+    <x:String x:Key="RouteClientSelection">clientSelection</x:String>
 
     <!-- APP COLORS -->
     <Color x:Key="PrimaryBlue">#002347</Color>
     <Color x:Key="SecondaryBlue">#003F7D</Color>
     <Color x:Key="PrimaryOrange">#FF5003</Color>
     <Color x:Key="SecondaryOrange">#FF8E00</Color>
-    
+
+    <Color x:Key="PrimaryMain">#d2d3d6</Color>
+    <Color x:Key="SecondaryMain">#93c5fd</Color>
+
 
     <!-- TAB BAR -->
-    <x:Double x:Key="TabBarHeight">60</x:Double>
+    <x:Double x:Key="TabBarHeight">65</x:Double>
     <Thickness x:Key="TabBarPadding">15,0</Thickness>
     <x:Double x:Key="TabBarItemSpacing">4</x:Double>
     <x:Double x:Key="TabBarItemPadding">10</x:Double>

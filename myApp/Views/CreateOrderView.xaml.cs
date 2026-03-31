@@ -2,20 +2,64 @@ using myApp.Controls;
 using myApp.Data;
 using myApp.Models;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 
 namespace myApp.Views;
 
-public partial class CreateOrder : TabBarPage
+[QueryProperty(nameof(ReceivedClient), "client")]
+public partial class CreateOrderView : TabBarPage
 {
+    public Client ReceivedClient { get; set; }
     private readonly AppDbContext _context;
+    public List<Product> AllProducts { get; set; } = new List<Product>();
+    public ObservableCollection<Product> ProductsCollectionList { get; set; }
     public ObservableCollection<OrderProduct> ProductsToAdd { get; set; } = new ObservableCollection<OrderProduct>();
-    public CreateOrder(AppDbContext context)
+    public CreateOrderView(AppDbContext context)
 	{
 		InitializeComponent();
         _context = context;
 
-        productsCollection.ItemsSource = _context.Products.ToList();
+        AllProducts = _context.Products.ToList();
+        ProductsCollectionList = new ObservableCollection<Product>(AllProducts);
+        productsCollection.ItemsSource = ProductsCollectionList;
         orderProductsCollection.ItemsSource = ProductsToAdd;
+
+        if (ReceivedClient is not null)
+        {
+            Debug.WriteLine($"Client Received: {ReceivedClient.Cedula}");
+        }
+        else
+        {
+            Debug.WriteLine("No Client Received!");
+        }
+
+        //_context.Clients.Add(new Client { Cedula="116560744", CedulaType=1, FirstName="Daniel", LastName="Hume", BirthDate=new DateOnly(1996,10,12), Province=1, Canton=1, District=1, CountryCode=506, Email="dhume2112@gmail.com", PhoneNumber="87359225" });
+        //_context.SaveChanges();
+    }
+
+    async void NavigateToClientSelection(object sender, EventArgs e)
+    {
+        string rootRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteRoot"];
+        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteClientSelection"];
+        await Shell.Current.GoToAsync(rootRoute + "/" + targetRoute, false);
+    }
+
+    private async void OnSearch(object sender, EventArgs e)
+    {
+        SearchBar searchBar = (SearchBar)sender;
+
+        var filteredProducts = AllProducts
+            .Where(p =>
+                p.Name.Contains(searchBar.Text, StringComparison.OrdinalIgnoreCase) ||
+                p.Description.Contains(searchBar.Text, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        ProductsCollectionList.Clear();
+
+        foreach (var product in filteredProducts)
+        {
+            ProductsCollectionList.Add(product);
+        }
     }
 
     private void emptyFields()
