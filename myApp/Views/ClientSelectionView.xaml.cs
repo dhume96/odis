@@ -1,6 +1,7 @@
 using myApp.Controls;
 using myApp.Data;
 using myApp.Models;
+using myApp.ViewModels;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 
@@ -9,16 +10,20 @@ namespace myApp.Views;
 public partial class ClientSelectionView : TabBarPage
 {
     private readonly AppDbContext _context;
+    private ClientSelectionViewModel ViewModel;
     public List<Client> AllClients { get; set; } = new List<Client>();
     public ObservableCollection<Client> ClientsCollectionList { get; set; }
-    public ClientSelectionView(AppDbContext context)
+    public ClientSelectionView(AppDbContext context, ClientSelectionViewModel viewModel)
 	{
 		InitializeComponent();
         _context = context;
+        BindingContext = viewModel;
+        ViewModel = viewModel;
 
         AllClients = _context.Clients.ToList();
         ClientsCollectionList = new ObservableCollection<Client>(AllClients);
         ClientsCollection.ItemsSource = ClientsCollectionList;
+
     }
 
     private async void OnSearch(object sender, EventArgs e)
@@ -48,14 +53,16 @@ public partial class ClientSelectionView : TabBarPage
     }
     async void SelectClient(object sender, EventArgs e)
     {
+        Debug.WriteLine($"Product Received with name: {ViewModel.Order.OrderNumber}");
         var button = (Button)sender;
         var client = (Client)button.BindingContext;
+        ViewModel.Order.Client = client;
         var navigationParameter = new ShellNavigationQueryParameters
         {
-            { "client", client }
+            { "order", ViewModel.Order }
         };
         string rootRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteRoot"];
-        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteCreateOrder"];
+        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteOrderSummary"];
         await Shell.Current.GoToAsync(targetRoute, false, navigationParameter);
     }
 }

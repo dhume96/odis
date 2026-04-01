@@ -1,14 +1,14 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using myApp.Controls;
 using myApp.Models;
-using myApp.ProductDetialsViewModel;
+using myApp.ViewModels;
 using System.Diagnostics;
 
 namespace myApp.Views;
 
-public partial class ProductDetialsView : TabBarPage
+public partial class ProductDetailsView : TabBarPage
 {
-    public ProductDetialsView(ProductDetailsViewModel viewModel)
+    public ProductDetailsView(ProductDetailsViewModel viewModel)
 	{
 		InitializeComponent();
         BindingContext = viewModel;

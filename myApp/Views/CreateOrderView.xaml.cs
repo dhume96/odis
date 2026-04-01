@@ -5,11 +5,8 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 
 namespace myApp.Views;
-
-[QueryProperty(nameof(ReceivedClient), "client")]
 public partial class CreateOrderView : TabBarPage
 {
-    public Client ReceivedClient { get; set; }
     private readonly AppDbContext _context;
     public List<Product> AllProducts { get; set; } = new List<Product>();
     public ObservableCollection<Product> ProductsCollectionList { get; set; }
@@ -23,15 +20,6 @@ public partial class CreateOrderView : TabBarPage
         ProductsCollectionList = new ObservableCollection<Product>(AllProducts);
         productsCollection.ItemsSource = ProductsCollectionList;
         orderProductsCollection.ItemsSource = ProductsToAdd;
-
-        if (ReceivedClient is not null)
-        {
-            Debug.WriteLine($"Client Received: {ReceivedClient.Cedula}");
-        }
-        else
-        {
-            Debug.WriteLine("No Client Received!");
-        }
 
         //_context.Clients.Add(new Client { Cedula="116560744", CedulaType=1, FirstName="Daniel", LastName="Hume", BirthDate=new DateOnly(1996,10,12), Province=1, Canton=1, District=1, CountryCode=506, Email="dhume2112@gmail.com", PhoneNumber="87359225" });
         //_context.SaveChanges();
@@ -141,10 +129,32 @@ public partial class CreateOrderView : TabBarPage
         }
 
         var newOrder = new Order { OrderNumber = orderNumber, ClientName = clientName, PaymentMethod = (PaymentMethod)paymentMethod, OrderProduct = ProductsToAdd.ToList() };
-        _context.Order.Add(newOrder);
-        _context.SaveChanges();
+        var navigationParameter = new ShellNavigationQueryParameters
+        {
+            { "order", newOrder }
+        };
 
-        await DisplayAlertAsync("Success", $"Placed Order with number: {orderNumber}!", "OK");
-        emptyFields();
+        bool createElectronicInvoice = await DisplayAlertAsync("Electronic Invoice", "Do you want to create an electronic invoice?", "Yes", "No");
+
+        string rootRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteRoot"];
+        var targetRoute = "";
+
+        if (createElectronicInvoice)
+        {
+            targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteClientSelection"];
+        }
+        else
+        {
+            targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteOrderSummary"];
+        }
+
+        await Shell.Current.GoToAsync(rootRoute + "/" + targetRoute, false, navigationParameter);
+
+
+        //_context.Order.Add(newOrder);
+        //_context.SaveChanges();
+
+        //await DisplayAlertAsync("Success", $"Placed Order with number: {orderNumber}!", "OK");
+        //emptyFields();
     }
 }

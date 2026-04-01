@@ -2,8 +2,8 @@
 <controls:TabBarPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:myApp.Controls"
-             x:Class="myApp.Views.ProductDetialsView"
-             xmlns:viewModels="clr-namespace:myApp.ProductDetialsViewModel"
+             x:Class="myApp.Views.OrderSummaryView"
+             xmlns:viewModels="clr-namespace:myApp.ViewModels"
              ControlTemplate="{StaticResource TabBarTemplate}">
     <controls:TabBarPage.Content>
         <Grid RowDefinitions="Auto, *" Margin="10,0,5,5">
@@ -16,22 +16,22 @@
                     HeightRequest="40"
                     WidthRequest="70" />
 
-                <Label Grid.Column="1" Text="{Binding Product.Name}" FontAttributes="Bold" FontSize="24" HorizontalOptions="Center" Margin="0,10,0,0" />
+                <Label Grid.Column="1" Text="Order Summary" FontSize="24" HorizontalOptions="Center" Margin="0,10,0,0" />
 
                 <!-- Empty third column to maintain balance for true centering -->
                 <BoxView Grid.Column="2" WidthRequest="40" Color="Transparent" />
             </Grid>
-            <Grid  Grid.Row="1" ColumnDefinitions="5*,2*" RowDefinitions="*">
+            <Grid Grid.Row="1" ColumnDefinitions="5*,2*" RowDefinitions="*">
                 <!-- FIRST COLUMN -->
                 <Border Stroke="White" StrokeThickness="1" Grid.Column="0" Margin="0,5,5,5">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10" />
                     </Border.StrokeShape>
                     <VerticalStackLayout Margin="10">
+                        <Label Text="Order Products" FontAttributes="Bold" Margin="0,0,0,10" HorizontalTextAlignment="Center"/>
                         <CollectionView Grid.Column="0"
-                            x:Name="inventoryCollection"
-                            SelectionMode="Single"
-                            ItemsSource="{Binding Product.ProductInventory}">
+                                        ItemsSource="{Binding Order.OrderProduct}"
+                                        SelectionMode="Single">
 
                             <CollectionView.ItemsLayout>
                                 <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="2"/>
@@ -42,12 +42,11 @@
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="15" />
                                     </Border.StrokeShape>
-                                    <Grid ColumnDefinitions="1*,1*,2*,3*,1*" BackgroundColor="{StaticResource SecondaryMain}" Padding="8" >
+                                    <Grid ColumnDefinitions="1*,2*,4*,1*" BackgroundColor="{StaticResource SecondaryMain}" Padding="8" >
                                         <Label Text="Qty" Grid.Column="0"/>
-                                        <Label Text="#" Grid.Column="1"/>
-                                        <Label Text="Name" Grid.Column="2"/>
-                                        <Label Text="Description" Grid.Column="3"/>
-                                        <Label Text="Price" Grid.Column="4"/>
+                                        <Label Text="Name" Grid.Column="1"/>
+                                        <Label Text="Description" Grid.Column="2"/>
+                                        <Label Text="Price" Grid.Column="3"/>
                                     </Grid>
                                 </Border>
                             </CollectionView.Header>
@@ -58,12 +57,11 @@
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="15" />
                                         </Border.StrokeShape>
-                                        <Grid ColumnDefinitions="1*,1*,2*,3*,1*" Padding="8">
+                                        <Grid ColumnDefinitions="1*,2*,4*,1*" Padding="8">
                                             <Label Text="{Binding Quantity}" Grid.Column="0"/>
-                                            <Label Text="{Binding Inventory.Code}" Grid.Column="1"/>
-                                            <Label Text="{Binding Inventory.Name}" Grid.Column="2"/>
-                                            <Label Text="{Binding Inventory.Description}" Grid.Column="3"/>
-                                            <Label Text="{Binding Inventory.Price}" Grid.Column="4"/>
+                                            <Label Text="{Binding Product.Name}" Grid.Column="1"/>
+                                            <Label Text="{Binding Product.Description}" Grid.Column="2"/>
+                                            <Label Text="{Binding Product.Price}" Grid.Column="3"/>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
@@ -78,12 +76,22 @@
                         <RoundRectangle CornerRadius="10" />
                     </Border.StrokeShape>
 
-                    <VerticalStackLayout Spacing="10" Padding="20">
-                        <Button Text="{Binding Product.Code, StringFormat='Code: {0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
-                        <Button Text="{Binding Product.Name, StringFormat='Name: {0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
-                        <Button Text="{Binding Product.Description, StringFormat='Description: {0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
-                        <Button Text="{Binding Product.Price, StringFormat='Price: ₡{0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
-                    </VerticalStackLayout>
+                    <ScrollView Grid.Row="1">
+                        <VerticalStackLayout Margin="10,20,10,0" Spacing="5">
+                            <Label Text="{Binding Order.OrderNumber, StringFormat='Order Number: {0}'}" FontSize="22"/>
+                            <Label Text="{Binding Order.ClientName, StringFormat='Client Name: {0}'}" FontSize="22"/>
+                            <Label Text="{Binding Order.Total, StringFormat='Total: {0:C}'}" FontSize="22"/>
+
+                            <Label Text="{Binding Order.Client.Cedula, StringFormat='Cedula: {0}'}" FontSize="22"/>
+
+                            <Button Text="Place Order"
+                                    BackgroundColor="{StaticResource PrimaryOrange}"
+                                    Opacity="0.8"
+                                    Margin="0,10,0,10"
+                                    WidthRequest="200"
+                                    Clicked="OnPlaceOrderClicked"/>
+                        </VerticalStackLayout>
+                    </ScrollView>
                 </Border>
             </Grid>
         </Grid>

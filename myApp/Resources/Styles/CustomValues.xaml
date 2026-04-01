@@ -11,6 +11,7 @@
     <x:String x:Key="RouteAddProduct">addProduct</x:String>
     <x:String x:Key="RouteViewProduct">viewProduct</x:String>
     <x:String x:Key="RouteClientSelection">clientSelection</x:String>
+    <x:String x:Key="RouteOrderSummary">orderSummary</x:String>
 
     <!-- APP COLORS -->
     <Color x:Key="PrimaryBlue">#002347</Color>

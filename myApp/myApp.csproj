@@ -88,6 +88,9 @@
 	  <Compile Update="Views\InventoryView.xaml.cs">
 	    <DependentUpon>InventoryView.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Views\ProductDetailsView.xaml.cs">
+	    <DependentUpon>ProductDetailsView.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Views\ProductsView.xaml.cs">
 	    <DependentUpon>ProductsView.xaml</DependentUpon>
 	  </Compile>
@@ -115,7 +118,10 @@
 	  <MauiXaml Update="Views\InventoryView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\ProductDetialsView.xaml">
+	  <MauiXaml Update="Views\OrderSummaryView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\ProductDetailsView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\ProductsView.xaml">

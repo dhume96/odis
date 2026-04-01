@@ -4,12 +4,12 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace myApp.ProductDetialsViewModel
+namespace myApp.ViewModels
 {
-    [QueryProperty(nameof(Client), "client")]
-    public partial class CreateOrderViewModel : ObservableObject
+    [QueryProperty(nameof(Order), "order")]
+    public partial class ClientSelectionViewModel : ObservableObject
     {
         [ObservableProperty]
-        Client client;
+        Order order;
     }
 }

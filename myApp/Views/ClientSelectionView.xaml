@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:myApp.Controls"
              x:Class="myApp.Views.ClientSelectionView"
+             xmlns:viewModels="clr-namespace:myApp.ViewModels"
              ControlTemplate="{StaticResource TabBarTemplate}">
     <controls:TabBarPage.Content>
         <Grid RowDefinitions="auto,auto,*,auto">

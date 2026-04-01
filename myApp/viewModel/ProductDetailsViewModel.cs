@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace myApp.ProductDetialsViewModel
+namespace myApp.ViewModels
 {
     [QueryProperty(nameof(Product), "product")]
     public partial class ProductDetailsViewModel : ObservableObject
