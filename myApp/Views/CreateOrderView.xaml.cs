@@ -16,14 +16,21 @@ public partial class CreateOrderView : TabBarPage
 		InitializeComponent();
         _context = context;
 
-        AllProducts = _context.Products.ToList();
-        ProductsCollectionList = new ObservableCollection<Product>(AllProducts);
-        productsCollection.ItemsSource = ProductsCollectionList;
-        orderProductsCollection.ItemsSource = ProductsToAdd;
+        
 
         //_context.Clients.Add(new Client { Cedula="116560744", CedulaType=1, FirstName="Daniel", LastName="Hume", BirthDate=new DateOnly(1996,10,12), Province=1, Canton=1, District=1, CountryCode=506, Email="dhume2112@gmail.com", PhoneNumber="87359225" });
         //_context.SaveChanges();
     }
+
+    protected override void OnAppearing()
+{
+    base.OnAppearing();
+    // Your initialization or refresh logic here
+    AllProducts = _context.Products.ToList();
+    ProductsCollectionList = new ObservableCollection<Product>(AllProducts);
+    productsCollection.ItemsSource = ProductsCollectionList;
+    orderProductsCollection.ItemsSource = ProductsToAdd;
+}
 
     async void NavigateToClientSelection(object sender, EventArgs e)
     {

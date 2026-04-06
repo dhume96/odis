@@ -79,10 +79,10 @@
                     </Border.StrokeShape>
 
                     <VerticalStackLayout Spacing="10" Padding="20">
-                        <Button Text="{Binding Product.Code, StringFormat='Code: {0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
-                        <Button Text="{Binding Product.Name, StringFormat='Name: {0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
-                        <Button Text="{Binding Product.Description, StringFormat='Description: {0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
-                        <Button Text="{Binding Product.Price, StringFormat='Price: ₡{0}'}" BackgroundColor="LightGrey" TextColor="Black" WidthRequest="250" IsEnabled="False" />
+                        <Button Text="{Binding Product.Code, StringFormat='Code: {0}'}" BackgroundColor="LightGray" TextColor="Black" IsEnabled="False" />
+                        <Button Text="{Binding Product.Name, StringFormat='Name: {0}'}" BackgroundColor="LightGray" TextColor="Black" IsEnabled="False" />
+                        <Button Text="{Binding Product.Description, StringFormat='Description: {0}'}" BackgroundColor="LightGray" TextColor="Black" IsEnabled="False" />
+                        <Button Text="{Binding Product.Price, StringFormat='Price: ₡{0}'}" BackgroundColor="LightGray" TextColor="Black" IsEnabled="False" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>

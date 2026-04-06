@@ -4,7 +4,8 @@
              xmlns:controls="clr-namespace:myApp.Controls"
              x:Class="myApp.Controls.TabBarPage"
              x:DataType="controls:TabBarPage"
-             BackgroundColor="{StaticResource PrimaryMain}">
+             BackgroundColor="{StaticResource PrimaryMain}"
+             Shell.NavBarIsVisible="False">
     <ContentPage.Resources>
         <ControlTemplate x:Key="TabBarTemplate">
             <Grid RowDefinitions="*,Auto">
