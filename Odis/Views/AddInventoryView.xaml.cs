@@ -9,8 +9,8 @@ public partial class AddInventoryView : TabBarPage
     private readonly AppDbContext _context;
 
     public AddInventoryView(AppDbContext context)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         _context = context;
     }
 
@@ -39,7 +39,7 @@ public partial class AddInventoryView : TabBarPage
             return;
         }
 
-        _context.Inventory.Add(new Inventory { Code=code, Name=name, Description=description, Price=double.Parse(price), Quantity=int.Parse(quantity) });
+        _context.Inventory.Add(new Inventory { Code = code, Name = name, Description = description, Price = Double.Parse(price), Quantity = int.Parse(quantity) });
         await _context.SaveChangesAsync();
         await DisplayAlertAsync("Success", $"Added {name}!", "OK");
         navigateBack(null, null);

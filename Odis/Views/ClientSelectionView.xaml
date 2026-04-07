@@ -8,12 +8,19 @@
     <controls:TabBarPage.Content>
         <Grid RowDefinitions="auto,auto,*,auto">
             <Label Grid.Row="0" Text="Inventory" FontSize="24" HorizontalOptions="Center" Margin="0,20,0,0"/>
-            <SearchBar Grid.Row="1"
-                    Placeholder="Search Inventory..." 
-                    SearchButtonPressed="OnSearch"
-                    TextChanged="OnSearch"
-                    Margin="150,20,150,10"
-                    TextColor="Black"/>
+            <Grid Grid.Row="1" ColumnDefinitions="*,auto" ColumnSpacing="30" Margin="30,10,30,10">
+                <SearchBar Grid.Column="0"
+                        Placeholder="Search Inventory..." 
+                        SearchButtonPressed="OnSearch"
+                        TextChanged="OnSearch"
+                        TextColor="Black"/>
+                <Button Grid.Column="1"
+                        Text="New Client"
+                        Clicked="navigateToAddClient"
+                        WidthRequest="130"
+                        VerticalOptions="Center"
+                        BackgroundColor="{StaticResource PrimaryOrange}"/>
+            </Grid>
             <CollectionView Grid.Row="2"
                             x:Name="ClientsCollection"
                             Margin="{StaticResource TableMargin}"

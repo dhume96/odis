@@ -2,35 +2,35 @@ using Odis.Controls;
 using Odis.Data;
 using Odis.Models;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 
 namespace Odis.Views;
-public partial class CreateOrderView : TabBarPage
+
+public partial class OrderCreationView : TabBarPage
 {
     private readonly AppDbContext _context;
     public List<Product> AllProducts { get; set; } = new List<Product>();
     public ObservableCollection<Product> ProductsCollectionList { get; set; }
     public ObservableCollection<OrderProduct> ProductsToAdd { get; set; } = new ObservableCollection<OrderProduct>();
-    public CreateOrderView(AppDbContext context)
-	{
-		InitializeComponent();
+    public OrderCreationView(AppDbContext context)
+    {
+        InitializeComponent();
         _context = context;
 
-        
+
 
         //_context.Clients.Add(new Client { Cedula="116560744", CedulaType=1, FirstName="Daniel", LastName="Hume", BirthDate=new DateOnly(1996,10,12), Province=1, Canton=1, District=1, CountryCode=506, Email="dhume2112@gmail.com", PhoneNumber="87359225" });
         //_context.SaveChanges();
     }
 
     protected override void OnAppearing()
-{
-    base.OnAppearing();
-    // Your initialization or refresh logic here
-    AllProducts = _context.Products.ToList();
-    ProductsCollectionList = new ObservableCollection<Product>(AllProducts);
-    productsCollection.ItemsSource = ProductsCollectionList;
-    orderProductsCollection.ItemsSource = ProductsToAdd;
-}
+    {
+        base.OnAppearing();
+        // Your initialization or refresh logic here
+        AllProducts = _context.Products.ToList();
+        ProductsCollectionList = new ObservableCollection<Product>(AllProducts);
+        productsCollection.ItemsSource = ProductsCollectionList;
+        orderProductsCollection.ItemsSource = ProductsToAdd;
+    }
 
     async void NavigateToClientSelection(object sender, EventArgs e)
     {

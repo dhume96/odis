@@ -95,7 +95,7 @@
 
     <Style TargetType="Editor">
         <Setter Property="TextColor" Value="Black" />
-        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BackgroundColor" Value="White" />
         <Setter Property="FontFamily" Value="OpenSansRegular"/>
         <Setter Property="FontSize" Value="14" />
         <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray500}}" />
@@ -108,7 +108,7 @@
                     <VisualState x:Name="Disabled">
                         <VisualState.Setters>
                             <Setter Property="TextColor" Value="Black" />
-                            <Setter Property="BackgroundColor" Value="White" />
+                            <Setter Property="BackgroundColor" Value="LightGrey" />
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
@@ -118,7 +118,7 @@
 
     <Style TargetType="Entry">
         <Setter Property="TextColor" Value="Black" />
-        <Setter Property="BackgroundColor" Value="#e5e7eb" />
+        <Setter Property="BackgroundColor" Value="White" />
         <Setter Property="FontFamily" Value="OpenSansRegular"/>
         <Setter Property="FontSize" Value="14" />
         <Setter Property="PlaceholderColor" Value="Gray" />
@@ -131,7 +131,7 @@
                     <VisualState x:Name="Disabled">
                         <VisualState.Setters>
                             <Setter Property="TextColor" Value="Black" />
-                            <Setter Property="BackgroundColor" Value="White" />
+                            <Setter Property="BackgroundColor" Value="LightGrey" />
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>

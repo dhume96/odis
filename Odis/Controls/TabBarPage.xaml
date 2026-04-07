@@ -26,7 +26,7 @@
                     AlignItems="Center">
                     <VerticalStackLayout Spacing="{StaticResource TabBarItemSpacing}" Padding="{StaticResource TabBarItemPadding}">
                         <VerticalStackLayout.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="NavigateTo" CommandParameter="{StaticResource RouteCreateOrder}" />
+                            <TapGestureRecognizer Tapped="NavigateTo" CommandParameter="{StaticResource RouteOrderCreation}" />
                         </VerticalStackLayout.GestureRecognizers>
                         <Image Source="order.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
                         <Label Text="{TemplateBinding CreateOrderText}" HorizontalOptions="Center" FontSize="12" TextColor="{StaticResource TabBarItemLabelTextColor}" />

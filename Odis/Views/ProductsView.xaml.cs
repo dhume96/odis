@@ -3,7 +3,6 @@ using Odis.Controls;
 using Odis.Data;
 using Odis.Models;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 
 namespace Odis.Views;
 
@@ -13,8 +12,8 @@ public partial class ProductsView : TabBarPage
     public List<Product> AllProducts { get; set; } = new List<Product>();
     public ObservableCollection<Product> ProductsCollectionList { get; set; }
     public ProductsView(AppDbContext context)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         _context = context;
 
         AllProducts = _context.Products.Include(p => p.ProductInventory).Include(p => p.Inventory).ToList();
@@ -28,7 +27,7 @@ public partial class ProductsView : TabBarPage
         await Shell.Current.GoToAsync(rootRoute + "/" + targetRoute, false);
     }
 
-    async void navigateToViewProduct(object sender, EventArgs e)
+    async void navigateToProductDetails(object sender, EventArgs e)
     {
         var button = (Button)sender;
         var product = (Product)button.BindingContext;
@@ -37,7 +36,7 @@ public partial class ProductsView : TabBarPage
             { "product", product }
         };
         string rootRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteRoot"];
-        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteViewProduct"];
+        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteProductDetails"];
         await Shell.Current.GoToAsync(rootRoute + "/" + targetRoute, false, navigationParameter);
     }
 

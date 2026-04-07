@@ -1,6 +1,4 @@
-﻿using System.Collections.ObjectModel;
-
-namespace Odis.Models;
+﻿namespace Odis.Models;
 
 public class Product
 {

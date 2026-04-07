@@ -14,8 +14,8 @@ public partial class ClientSelectionView : TabBarPage
     public List<Client> AllClients { get; set; } = new List<Client>();
     public ObservableCollection<Client> ClientsCollectionList { get; set; }
     public ClientSelectionView(AppDbContext context, ClientSelectionViewModel viewModel)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         _context = context;
         BindingContext = viewModel;
         ViewModel = viewModel;
@@ -48,8 +48,14 @@ public partial class ClientSelectionView : TabBarPage
     async void CancelSelection(object sender, EventArgs e)
     {
         string rootRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteRoot"];
-        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteCreateOrder"];
+        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteOrderCreation"];
         await Shell.Current.GoToAsync(targetRoute, false);
+    }
+    async void navigateToAddClient(object sender, EventArgs e)
+    {
+        string rootRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteRoot"];
+        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteClientCreation"];
+        await Shell.Current.GoToAsync(rootRoute + "/" + targetRoute, false);
     }
     async void SelectClient(object sender, EventArgs e)
     {

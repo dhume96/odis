@@ -32,6 +32,10 @@ namespace Odis
             builder.Services.AddTransient<ClientSelectionViewModel>();
             builder.Services.AddTransient<ClientSelectionView>();
 
+            // Register ViewModel and Page as a Singleton for Inventory Details
+            builder.Services.AddTransient<InventoryDetailsViewModel>();
+            builder.Services.AddTransient<InventoryDetailsView>();
+
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

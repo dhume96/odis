@@ -2,8 +2,6 @@ using Odis.Controls;
 using Odis.Data;
 using Odis.Models;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Linq;
 
 namespace Odis.Views;
 
@@ -12,8 +10,8 @@ public partial class AddProductView : TabBarPage
     private readonly AppDbContext _context;
     public ObservableCollection<ProductInventory> ProductInventory { get; set; } = new ObservableCollection<ProductInventory>();
     public AddProductView(AppDbContext context)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         _context = context;
 
         inventoryCollection.ItemsSource = _context.Inventory.ToList();
@@ -31,7 +29,7 @@ public partial class AddProductView : TabBarPage
         var button = (Button)sender;
         var inventory = (Inventory)button.BindingContext;
         bool exists = ProductInventory.Any(pi => pi.Inventory.Code == inventory.Code);
-        if (exists) 
+        if (exists)
         {
             var foundProductInventory = ProductInventory.FirstOrDefault(pi => pi.Inventory.Code == inventory.Code);
             if (foundProductInventory is not null) foundProductInventory.Quantity++;

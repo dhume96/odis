@@ -1,9 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Odis.Models;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Text;
 
 namespace Odis.Data
 {
@@ -26,6 +23,8 @@ namespace Odis.Data
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             string dbPath = Path.Combine(FileSystem.AppDataDirectory, "truthSource.db3");
+
+            Debug.WriteLine(dbPath);
 
             optionsBuilder
                 .UseSqlite($"Filename={dbPath}");

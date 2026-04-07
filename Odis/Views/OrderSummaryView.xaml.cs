@@ -9,14 +9,14 @@ public partial class OrderSummaryView : TabBarPage
 {
     private readonly AppDbContext _context;
     public OrderSummaryView(AppDbContext context, OrderSummaryViewModel viewModel)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         _context = context;
         BindingContext = viewModel;
     }
     async void navigateBack(object sender, EventArgs e)
     {
-        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteCreateOrder"];
+        var targetRoute = (string)Microsoft.Maui.Controls.Application.Current.Resources["RouteOrderCreation"];
         await Shell.Current.GoToAsync(targetRoute, false);
     }
     async void OnPlaceOrderClicked(object sender, EventArgs e)

@@ -6,5 +6,5 @@
     xmlns:views="clr-namespace:Odis.Views"
     Title="Odis">
 
-    <ShellContent Route="createOrder" ContentTemplate="{DataTemplate views:CreateOrderView}" />
+    <ShellContent Route="orderCreation" ContentTemplate="{DataTemplate views:OrderCreationView}" />
 </Shell>

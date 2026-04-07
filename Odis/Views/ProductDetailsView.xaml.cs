@@ -1,16 +1,13 @@
-using CommunityToolkit.Mvvm.ComponentModel;
 using Odis.Controls;
-using Odis.Models;
 using Odis.ViewModels;
-using System.Diagnostics;
 
 namespace Odis.Views;
 
 public partial class ProductDetailsView : TabBarPage
 {
     public ProductDetailsView(ProductDetailsViewModel viewModel)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         BindingContext = viewModel;
     }
     async void navigateBack(object sender, EventArgs e)

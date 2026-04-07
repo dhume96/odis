@@ -1,6 +1,3 @@
-using System.Diagnostics;
-using static System.Net.Mime.MediaTypeNames;
-
 namespace Odis.Controls;
 
 public partial class TabBarPage : ContentPage
@@ -41,7 +38,8 @@ public partial class TabBarPage : ContentPage
             if (rootRoute.Equals(targetRoute)) // Validation to keep the CurrentState clean
             {
                 await Shell.Current.GoToAsync(targetRoute, false);
-            } else
+            }
+            else
             {
                 await Shell.Current.GoToAsync(rootRoute + "/" + targetRoute, false);
             }
@@ -49,7 +47,7 @@ public partial class TabBarPage : ContentPage
     }
 
     public TabBarPage()
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
     }
 }

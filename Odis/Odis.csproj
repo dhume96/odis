@@ -79,11 +79,14 @@
 	  <Compile Update="Views\AddProductView.xaml.cs">
 	    <DependentUpon>AddProductView.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Views\ClientCreationView.xaml.cs">
+	    <DependentUpon>ClientCreationView.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Views\ClientSelectionView.xaml.cs">
 	    <DependentUpon>ClientSelectionView.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Views\CreateOrderView.xaml.cs">
-	    <DependentUpon>CreateOrderView.xaml</DependentUpon>
+	  <Compile Update="Views\OrderCreationView.xaml.cs">
+	    <DependentUpon>OrderCreationView.xaml</DependentUpon>
 	  </Compile>
 	  <Compile Update="Views\InventoryView.xaml.cs">
 	    <DependentUpon>InventoryView.xaml</DependentUpon>
@@ -109,10 +112,16 @@
 	  <MauiXaml Update="Views\AddProductView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\ClientCreationView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\ClientSelectionView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\CreateOrderView.xaml">
+	  <MauiXaml Update="Views\OrderCreationView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\InventoryDetailsView.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\InventoryView.xaml">
