@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls:TabBarPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Odis.Controls"
+             x:Class="Odis.Views.ProductsView"
+             ControlTemplate="{StaticResource TabBarTemplate}">
+    <controls:TabBarPage.Content>
+        <Grid RowDefinitions="auto,auto,*,auto">
+            <Label Grid.Column="0" Text="Products" FontSize="24" HorizontalOptions="Center" Margin="0,20,0,0"/>
+            <SearchBar Grid.Row="1"
+                        Placeholder="Search Products..." 
+                        SearchButtonPressed="OnSearch"
+                        TextChanged="OnSearch"
+                        Margin="150,20,150,10"
+                        TextColor="Black"/>
+            <CollectionView Grid.Row="2"
+                            x:Name="productsCollection"
+                            Margin="{StaticResource TableMargin}"
+                            SelectionMode="Single">
+
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical"
+                                     VerticalItemSpacing="2" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.Header>
+                    <Border Stroke="LightGray" StrokeThickness="1" Margin="{StaticResource TableHeaderBorderMargin}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,2*,3*,*,*" BackgroundColor="{StaticResource SecondaryMain}" Padding="10">
+                            <Label Text="Code" Grid.Column="0"/>
+                            <Label Text="Name" Grid.Column="1"/>
+                            <Label Text="Description" Grid.Column="2"/>
+                            <Label Text="Price" Grid.Column="3"/>
+                            <Label Text="View" Grid.Column="4" Margin="0,0,25,0" HorizontalOptions="Center"/>
+                        </Grid>
+                    </Border>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="LightGray" StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,2*,3*,*,*" Padding="20">
+                                <Label Text="{Binding Code}" Grid.Column="0"/>
+                                <Label Text="{Binding Name}" Grid.Column="1"/>
+                                <Label Text="{Binding Description}" Grid.Column="2"/>
+                                <Label Text="{Binding Price, StringFormat='{0:C}'}" Grid.Column="3"/>
+                                <Button ImageSource="view.png" Grid.Column="4" Clicked="navigateToViewProduct" MinimumHeightRequest="45" MaximumHeightRequest="45" WidthRequest="60" HorizontalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+            <Button Grid.Row="3"
+                    Text="Add Product"
+                    Clicked="navigateToAddProduct"
+                    WidthRequest="130"
+                    HorizontalOptions="End"
+                    Margin="0,0,15,10"
+                    HeightRequest="40"
+                    BackgroundColor="{StaticResource PrimaryOrange}"
+                    Opacity="0.8"/>
+        </Grid>
+    </controls:TabBarPage.Content>
+</controls:TabBarPage>

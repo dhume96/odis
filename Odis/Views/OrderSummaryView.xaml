@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls:TabBarPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Odis.Controls"
+             x:Class="Odis.Views.OrderSummaryView"
+             xmlns:viewModels="clr-namespace:Odis.ViewModels"
+             ControlTemplate="{StaticResource TabBarTemplate}">
+    <controls:TabBarPage.Content>
+        <Grid RowDefinitions="Auto, *" Margin="10,0,5,5">
+            <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" Margin="0,10,0,10">
+                <Button Grid.Column="0"
+                    ImageSource="back.png"
+                    Clicked="navigateBack"
+                    BackgroundColor="{StaticResource SecondaryOrange}"
+                    HorizontalOptions="Start"
+                    HeightRequest="40"
+                    WidthRequest="70" />
+
+                <Label Grid.Column="1" Text="Order Summary" FontSize="24" HorizontalOptions="Center" Margin="0,10,0,0" />
+
+                <!-- Empty third column to maintain balance for true centering -->
+                <BoxView Grid.Column="2" WidthRequest="40" Color="Transparent" />
+            </Grid>
+            <Grid Grid.Row="1" ColumnDefinitions="5*,2*" RowDefinitions="*">
+                <!-- FIRST COLUMN -->
+                <Border Stroke="White" StrokeThickness="1" Grid.Column="0" Margin="0,5,5,5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Margin="10">
+                        <Label Text="Order Products" FontAttributes="Bold" Margin="0,0,0,10" HorizontalTextAlignment="Center"/>
+                        <CollectionView Grid.Column="0"
+                                        ItemsSource="{Binding Order.OrderProduct}"
+                                        SelectionMode="Single">
+
+                            <CollectionView.ItemsLayout>
+                                <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="2"/>
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.Header>
+                                <Border Stroke="LightGray" StrokeThickness="1" Margin="0,0,0,5">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="15" />
+                                    </Border.StrokeShape>
+                                    <Grid ColumnDefinitions="1*,2*,4*,1*" BackgroundColor="{StaticResource SecondaryMain}" Padding="8" >
+                                        <Label Text="Qty" Grid.Column="0"/>
+                                        <Label Text="Name" Grid.Column="1"/>
+                                        <Label Text="Description" Grid.Column="2"/>
+                                        <Label Text="Price" Grid.Column="3"/>
+                                    </Grid>
+                                </Border>
+                            </CollectionView.Header>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Stroke="LightGray" StrokeThickness="1">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="15" />
+                                        </Border.StrokeShape>
+                                        <Grid ColumnDefinitions="1*,2*,4*,1*" Padding="8">
+                                            <Label Text="{Binding Quantity}" Grid.Column="0"/>
+                                            <Label Text="{Binding Product.Name}" Grid.Column="1"/>
+                                            <Label Text="{Binding Product.Description}" Grid.Column="2"/>
+                                            <Label Text="{Binding Product.Price}" Grid.Column="3"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- SECOND COLUMN -->
+                <Border  Stroke="White" StrokeThickness="1" Grid.Column="1" Margin="0,5,5,5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+
+                    <ScrollView Grid.Row="1">
+                        <VerticalStackLayout Margin="10,20,10,0" Spacing="5">
+                            <Label Text="{Binding Order.OrderNumber, StringFormat='Order Number: {0}'}" FontSize="22"/>
+                            <Label Text="{Binding Order.ClientName, StringFormat='Client Name: {0}'}" FontSize="22"/>
+                            <Label Text="{Binding Order.Total, StringFormat='Total: {0:C}'}" FontSize="22"/>
+
+                            <Label Text="{Binding Order.Client.Cedula, StringFormat='Cedula: {0}'}" FontSize="22"/>
+
+                            <Button Text="Place Order"
+                                    BackgroundColor="{StaticResource PrimaryOrange}"
+                                    Opacity="0.8"
+                                    Margin="0,10,0,10"
+                                    WidthRequest="200"
+                                    Clicked="OnPlaceOrderClicked"/>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Border>
+            </Grid>
+        </Grid>
+    </controls:TabBarPage.Content>
+</controls:TabBarPage>
