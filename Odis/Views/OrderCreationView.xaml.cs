@@ -1,7 +1,10 @@
+using Microsoft.EntityFrameworkCore;
 using Odis.Controls;
 using Odis.Data;
 using Odis.Models;
 using System.Collections.ObjectModel;
+using System.Globalization;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Odis.Views;
 
@@ -15,8 +18,6 @@ public partial class OrderCreationView : TabBarPage
     {
         InitializeComponent();
         _context = context;
-
-
 
         //_context.Clients.Add(new Client { Cedula="116560744", CedulaType=1, FirstName="Daniel", LastName="Hume", BirthDate=new DateOnly(1996,10,12), Province=1, Canton=1, District=1, CountryCode=506, Email="dhume2112@gmail.com", PhoneNumber="87359225" });
         //_context.SaveChanges();
@@ -121,6 +122,7 @@ public partial class OrderCreationView : TabBarPage
         string orderNumber = OrderNumberEntry.Text;
         string clientName = ClientNameEntry.Text;
         int paymentMethod = PaymentMethodPicker.SelectedIndex;
+        double total = Double.Parse(TotalLabel.Text.Replace("Total: ", ""));
 
         if (string.IsNullOrWhiteSpace(orderNumber) ||
             string.IsNullOrWhiteSpace(clientName))
@@ -135,7 +137,22 @@ public partial class OrderCreationView : TabBarPage
             return;
         }
 
-        var newOrder = new Order { OrderNumber = orderNumber, ClientName = clientName, PaymentMethod = (PaymentMethod)paymentMethod, OrderProduct = ProductsToAdd.ToList() };
+        var orderWithNumber = await _context.Order.FirstOrDefaultAsync(u => u.OrderNumber == orderNumber);
+        if (orderWithNumber != null)
+        {
+            await DisplayAlertAsync("Error", $"Order with number {orderNumber} is already in use, choose another!", "OK");
+            return;
+        }
+
+        var newOrder = new Order 
+        {
+            OrderNumber = orderNumber,
+            ClientName = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(clientName.ToLower()),
+            PaymentMethod = (PaymentMethod)paymentMethod,
+            OrderProduct = ProductsToAdd.ToList(),
+            Total = total 
+        };
+
         var navigationParameter = new ShellNavigationQueryParameters
         {
             { "order", newOrder }
@@ -156,12 +173,7 @@ public partial class OrderCreationView : TabBarPage
         }
 
         await Shell.Current.GoToAsync(rootRoute + "/" + targetRoute, false, navigationParameter);
-
-
-        //_context.Order.Add(newOrder);
-        //_context.SaveChanges();
-
-        //await DisplayAlertAsync("Success", $"Placed Order with number: {orderNumber}!", "OK");
+        
         //emptyFields();
     }
 }

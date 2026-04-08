@@ -5,6 +5,7 @@
     <!-- ROUTE NAMES -->
     <x:String x:Key="RouteRoot">//orderCreation</x:String>
     <x:String x:Key="RouteOrderCreation">//orderCreation</x:String>
+    <x:String x:Key="RouteOrders">orders</x:String>
     <x:String x:Key="RouteInventory">inventory</x:String>
     <x:String x:Key="RouteProducts">products</x:String>
     <x:String x:Key="RouteAddInventory">addInventory</x:String>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls:TabBarPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Odis.Controls"
+             x:Class="Odis.Views.OrdersView"
+             ControlTemplate="{StaticResource TabBarTemplate}">
+    <controls:TabBarPage.Content>
+        <Grid RowDefinitions="auto,auto,*">
+            <Label Grid.Row="0" Text="Placed Orders" FontSize="24" HorizontalOptions="Center" Margin="0,20,0,0"/>
+            <SearchBar Grid.Row="1"
+                    Placeholder="Search Orders..." 
+                    SearchButtonPressed="OnSearch"
+                    TextChanged="OnSearch"
+                    Margin="150,20,150,10"
+                    TextColor="Black"/>
+            <CollectionView Grid.Row="2"
+                            x:Name="OrdersCollection"
+                            Margin="{StaticResource TableMargin}"
+                            SelectionMode="Single">
+
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical"
+                                    VerticalItemSpacing="2" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.Header>
+                    <Border Stroke="LightGray" StrokeThickness="1" Margin="{StaticResource TableHeaderBorderMargin}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,*,*,*,*,*" BackgroundColor="{StaticResource SecondaryMain}" Padding="10" >
+                            <Label Text="Order Number" Grid.Column="0"/>
+                            <Label Text="Time" Grid.Column="1"/>
+                            <Label Text="Client Name" Grid.Column="2"/>
+                            <Label Text="Total" Grid.Column="3"/>
+                            <Label Text="Payment Method" Grid.Column="4"/>
+                            <Label Text="View" Grid.Column="5" Margin="0,0,25,0" HorizontalOptions="Center"/>
+                        </Grid>
+                    </Border>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="Grey" StrokeThickness="1" BackgroundColor="{Binding ., Converter={StaticResource OrderStatusBGConv}}">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,*,*,*,*,*" Padding="20">
+                                <Label Text="{Binding OrderNumber}" Grid.Column="0"/>
+                                <Label Text="{Binding CreatedDate, StringFormat='{0:T}'}" Grid.Column="1"/>
+                                <Label Text="{Binding ClientName}" Grid.Column="2"/>
+                                <Label Text="{Binding Total}" Grid.Column="3"/>
+                                <Label Text="{Binding PaymentMethod}" Grid.Column="4"/>
+                                <Button ImageSource="view.png" Grid.Column="5" MinimumHeightRequest="45" MaximumHeightRequest="45" WidthRequest="60" HorizontalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </Grid>
+    </controls:TabBarPage.Content>
+</controls:TabBarPage>

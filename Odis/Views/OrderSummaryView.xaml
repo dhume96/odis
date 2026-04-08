@@ -21,7 +21,7 @@
                 <!-- Empty third column to maintain balance for true centering -->
                 <BoxView Grid.Column="2" WidthRequest="40" Color="Transparent" />
             </Grid>
-            <Grid Grid.Row="1" ColumnDefinitions="5*,2*" RowDefinitions="*">
+            <Grid Grid.Row="1" ColumnDefinitions="4*,2*" RowDefinitions="*">
                 <!-- FIRST COLUMN -->
                 <Border Stroke="White" StrokeThickness="1" Grid.Column="0" Margin="0,5,5,5">
                     <Border.StrokeShape>
@@ -42,11 +42,12 @@
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="15" />
                                     </Border.StrokeShape>
-                                    <Grid ColumnDefinitions="1*,2*,4*,1*" BackgroundColor="{StaticResource SecondaryMain}" Padding="8" >
+                                    <Grid ColumnDefinitions="1*,1*,2*,4*,1*" BackgroundColor="{StaticResource SecondaryMain}" Padding="8" >
                                         <Label Text="Qty" Grid.Column="0"/>
-                                        <Label Text="Name" Grid.Column="1"/>
-                                        <Label Text="Description" Grid.Column="2"/>
-                                        <Label Text="Price" Grid.Column="3"/>
+                                        <Label Text="Unit Price" Grid.Column="1"/>
+                                        <Label Text="Name" Grid.Column="2"/>
+                                        <Label Text="Description" Grid.Column="3"/>
+                                        <Label Text="Total" Grid.Column="4"/>
                                     </Grid>
                                 </Border>
                             </CollectionView.Header>
@@ -57,11 +58,12 @@
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="15" />
                                         </Border.StrokeShape>
-                                        <Grid ColumnDefinitions="1*,2*,4*,1*" Padding="8">
+                                        <Grid ColumnDefinitions="1*,1*,2*,4*,1*" Padding="8">
                                             <Label Text="{Binding Quantity}" Grid.Column="0"/>
-                                            <Label Text="{Binding Product.Name}" Grid.Column="1"/>
-                                            <Label Text="{Binding Product.Description}" Grid.Column="2"/>
-                                            <Label Text="{Binding Product.Price}" Grid.Column="3"/>
+                                            <Label Text="{Binding Product.Price, StringFormat=' ₡{0}'}" Grid.Column="1"/>
+                                            <Label Text="{Binding Product.Name}" Grid.Column="2"/>
+                                            <Label Text="{Binding Product.Description}" Grid.Column="3"/>
+                                            <Label Text="{Binding ., Converter={StaticResource ProductsTotalConv}}" Grid.Column="4"/>
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
@@ -77,10 +79,11 @@
                     </Border.StrokeShape>
 
                     <ScrollView Grid.Row="1">
-                        <VerticalStackLayout Margin="10,20,10,0" Spacing="5">
+                        <VerticalStackLayout Margin="20,20,10,0" Spacing="5">
                             <Label Text="{Binding Order.OrderNumber, StringFormat='Order Number: {0}'}" FontSize="22"/>
                             <Label Text="{Binding Order.ClientName, StringFormat='Client Name: {0}'}" FontSize="22"/>
-                            <Label Text="{Binding Order.Total, StringFormat='Total: {0:C}'}" FontSize="22"/>
+                            <Label Text="{Binding Order.PaymentMethod, StringFormat='Payment Method: {0}'}" FontSize="22"/>
+                            <Label Text="{Binding Order.Total, StringFormat='Total: ₡{0:###0.00}'}" FontSize="22"/>
 
                             <Label Text="{Binding Order.Client.Cedula, StringFormat='Cedula: {0}'}" FontSize="22"/>
 

@@ -52,7 +52,7 @@
                                             <Border.StrokeShape>
                                                 <RoundRectangle CornerRadius="10" />
                                             </Border.StrokeShape>
-                                            <Label Text="{Binding Price, StringFormat='₡{0}'}" FontAttributes="Bold" FontSize="16"/>
+                                            <Label Text="{Binding Price, StringFormat='₡{0:###0.00}'}" FontAttributes="Bold" FontSize="16"/>
                                         </Border>
                                     </VerticalStackLayout>
                                     <VerticalStackLayout Grid.Column="1" Padding="15" BackgroundColor="{StaticResource SecondaryMain}" Opacity="0.8">
@@ -105,7 +105,7 @@
                                         <Label Text="{Binding Quantity}" Grid.Column="0"/>
                                         <Label Text="{Binding Product.Code}" Grid.Column="1"/>
                                         <Label Text="{Binding Product.Name}" Grid.Column="2"/>
-                                        <Button ImageSource="trash_can.png" Grid.Column="3" Clicked="OnRemoveProductClicked" HeightRequest="35" MinimumHeightRequest="35" WidthRequest="50" HorizontalOptions="Center" />
+                                        <Button BackgroundColor="Red" Opacity="0.7" ImageSource="trash_can.png" Grid.Column="3" Clicked="OnRemoveProductClicked" HeightRequest="35" MinimumHeightRequest="35" WidthRequest="50" HorizontalOptions="Center" />
                                     </Grid>
                                 </Border>
                             </DataTemplate>

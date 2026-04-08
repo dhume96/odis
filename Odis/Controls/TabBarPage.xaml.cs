@@ -2,16 +2,21 @@ namespace Odis.Controls;
 
 public partial class TabBarPage : ContentPage
 {
-    private static readonly BindableProperty CreateOrderTextProperty = BindableProperty.Create(nameof(CreateOrderText), typeof(string), typeof(TabBarPage), "Create Order");
+    private static readonly BindableProperty OrderCreationTextProperty = BindableProperty.Create(nameof(OrderCreationText), typeof(string), typeof(TabBarPage), "Create Order");
+    private static readonly BindableProperty OrdersTextProperty = BindableProperty.Create(nameof(OrderCreationText), typeof(string), typeof(TabBarPage), "All Orders");
     private static readonly BindableProperty InventoryTextProperty = BindableProperty.Create(nameof(InventoryText), typeof(string), typeof(TabBarPage), "Inventory");
     private static readonly BindableProperty ProductsTextProperty = BindableProperty.Create(nameof(ProductsText), typeof(string), typeof(TabBarPage), "Products");
-
-    public string CreateOrderText
+    
+    public string OrderCreationText
     {
-        get => (string)GetValue(CreateOrderTextProperty);
-        init => SetValue(CreateOrderTextProperty, value);
+        get => (string)GetValue(OrderCreationTextProperty);
+        init => SetValue(OrderCreationTextProperty, value);
     }
-
+    public string OrdersText
+    {
+        get => (string)GetValue(OrdersTextProperty);
+        init => SetValue(OrdersTextProperty, value);
+    }
     public string InventoryText
     {
         get => (string)GetValue(InventoryTextProperty);

@@ -39,6 +39,10 @@ namespace Odis.Data
                     j => j.HasKey(pi => new { pi.ProductId, pi.InventoryId }));
 
             modelBuilder.Entity<Order>()
+                .Property(o => o.CreatedDate)
+                .HasDefaultValueSql("DATETIME('now', 'localtime')");
+
+            modelBuilder.Entity<Order>()
                 .HasMany(e => e.Products)
                 .WithMany(e => e.Order)
                 .UsingEntity<OrderProduct>(
@@ -50,7 +54,8 @@ namespace Odis.Data
             modelBuilder.Entity<Client>()
                 .HasMany(e => e.Orders)
                 .WithOne(e => e.Client)
-                .HasForeignKey(e => e.ClientId);
+                .HasForeignKey(e => e.ClientId)
+                .IsRequired(false);
         }
     }
 }

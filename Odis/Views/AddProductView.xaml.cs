@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Odis.Controls;
 using Odis.Data;
 using Odis.Models;
@@ -74,6 +75,13 @@ public partial class AddProductView : TabBarPage
             string.IsNullOrWhiteSpace(price))
         {
             await DisplayAlertAsync("Error", "Please fill in all the blanks", "OK");
+            return;
+        }
+
+        var productWithCode = await _context.Products.FirstOrDefaultAsync(u => u.Code.ToLower() == code.ToLower());
+        if (productWithCode != null)
+        {
+            await DisplayAlertAsync("Error", $"Code {code} is already in use, choose another!", "OK");
             return;
         }
 

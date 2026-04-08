@@ -6,6 +6,7 @@ namespace Odis
     {
         public AppShell()
         {
+            Routing.RegisterRoute("orders", typeof(OrdersView));
             Routing.RegisterRoute("inventory", typeof(InventoryView));
             Routing.RegisterRoute("products", typeof(ProductsView));
             Routing.RegisterRoute("addInventory", typeof(AddInventoryView));

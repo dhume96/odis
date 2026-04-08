@@ -95,7 +95,7 @@ public partial class InventoryDetailsView : TabBarPage
 
         if (originalCode != ViewModel.Inventory.Code)
         {
-            var inventoryWithCode = await _context.Inventory.FirstOrDefaultAsync(u => u.Code == ViewModel.Inventory.Code);
+            var inventoryWithCode = await _context.Inventory.FirstOrDefaultAsync(u => u.Code.ToLower() == ViewModel.Inventory.Code.ToLower());
             if (inventoryWithCode != null)
             {
                 await DisplayAlertAsync("Error", $"Code {ViewModel.Inventory.Code} is already in use, choose another!", "OK");

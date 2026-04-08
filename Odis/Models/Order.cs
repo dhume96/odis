@@ -15,12 +15,13 @@ public enum OrderStatus
 public class Order
 {
     public int Id { get; set; }
+    public DateTime CreatedDate { get; set; }
     public string OrderNumber { get; set; }
     public string ClientName { get; set; }
     public List<Product> Products { get; set; } = [];
     public List<OrderProduct> OrderProduct { get; set; } = [];
-    public int ClientId { get; set; }
-    public Client Client { get; set; } = null!;
+    public int? ClientId { get; set; }
+    public Client? Client { get; set; }
     public double Total { get; set; }
     public PaymentMethod PaymentMethod { get; set; }
     public OrderStatus Status { get; set; }

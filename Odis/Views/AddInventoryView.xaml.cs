@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Odis.Controls;
 using Odis.Data;
 using Odis.Models;
@@ -36,6 +37,13 @@ public partial class AddInventoryView : TabBarPage
             string.IsNullOrWhiteSpace(quantity))
         {
             await DisplayAlertAsync("Error", "Please fill in all the blanks", "OK");
+            return;
+        }
+
+        var inventoryWithCode = await _context.Inventory.FirstOrDefaultAsync(u => u.Code.ToLower() == code.ToLower());
+        if (inventoryWithCode != null)
+        {
+            await DisplayAlertAsync("Error", $"Code {code} is already in use, choose another!", "OK");
             return;
         }
 

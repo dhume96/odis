@@ -4,9 +4,12 @@
              xmlns:controls="clr-namespace:Odis.Controls"
              x:Class="Odis.Controls.TabBarPage"
              x:DataType="controls:TabBarPage"
+             xmlns:local="clr-namespace:Odis.Converters"
              BackgroundColor="{StaticResource PrimaryMain}"
              Shell.NavBarIsVisible="False">
     <ContentPage.Resources>
+        <local:ProductsTotalConverter x:Key="ProductsTotalConv" />
+        <local:OrderStatusBGConverter x:Key="OrderStatusBGConv" />
         <ControlTemplate x:Key="TabBarTemplate">
             <Grid RowDefinitions="*,Auto">
                 <ContentPresenter Grid.Row="0" />
@@ -24,13 +27,23 @@
                     Grid.Row="1"
                     JustifyContent="SpaceAround"
                     AlignItems="Center">
+                    <!--Order Creation-->
                     <VerticalStackLayout Spacing="{StaticResource TabBarItemSpacing}" Padding="{StaticResource TabBarItemPadding}">
                         <VerticalStackLayout.GestureRecognizers>
                             <TapGestureRecognizer Tapped="NavigateTo" CommandParameter="{StaticResource RouteOrderCreation}" />
                         </VerticalStackLayout.GestureRecognizers>
-                        <Image Source="order.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
-                        <Label Text="{TemplateBinding CreateOrderText}" HorizontalOptions="Center" FontSize="12" TextColor="{StaticResource TabBarItemLabelTextColor}" />
+                        <Image Source="order_creation.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
+                        <Label Text="{TemplateBinding OrderCreationText}" HorizontalOptions="Center" FontSize="12" TextColor="{StaticResource TabBarItemLabelTextColor}" />
                     </VerticalStackLayout>
+                    <!--All Orders-->
+                    <VerticalStackLayout Spacing="{StaticResource TabBarItemSpacing}" Padding="{StaticResource TabBarItemPadding}">
+                        <VerticalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="NavigateTo" CommandParameter="{StaticResource RouteOrders}" />
+                        </VerticalStackLayout.GestureRecognizers>
+                        <Image Source="orders.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
+                        <Label Text="{TemplateBinding OrdersText}" HorizontalOptions="Center" FontSize="12" TextColor="{StaticResource TabBarItemLabelTextColor}" />
+                    </VerticalStackLayout>
+                    <!--Inventory-->
                     <VerticalStackLayout Spacing="{StaticResource TabBarItemSpacing}" Padding="{StaticResource TabBarItemPadding}">
                         <VerticalStackLayout.GestureRecognizers>
                             <TapGestureRecognizer Tapped="NavigateTo" CommandParameter="{StaticResource RouteInventory}" />
@@ -38,6 +51,7 @@
                         <Image Source="inventory.png" HeightRequest="{StaticResource TabBarItemImageHeight}" WidthRequest="{StaticResource TabBarItemImageWidth}" />
                         <Label Text="{TemplateBinding InventoryText}" HorizontalOptions="Center" FontSize="12" TextColor="{StaticResource TabBarItemLabelTextColor}" />
                     </VerticalStackLayout>
+                    <!--Products-->
                     <VerticalStackLayout Spacing="{StaticResource TabBarItemSpacing}" Padding="{StaticResource TabBarItemPadding}">
                         <VerticalStackLayout.GestureRecognizers>
                             <TapGestureRecognizer Tapped="NavigateTo" CommandParameter="{StaticResource RouteProducts}" />

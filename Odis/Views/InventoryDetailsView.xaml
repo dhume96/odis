@@ -22,26 +22,92 @@
                 <BoxView Grid.Column="2" WidthRequest="40" Color="Transparent" />
             </Grid>
             <ScrollView Grid.Row="1">
-                <Grid ColumnDefinitions="*,*" Padding="20" HorizontalOptions="Center">
-                    <VerticalStackLayout Grid.Column="0">
-                        <Label Text="Code:"/>
-                        <Entry x:Name="CodeEntry" Text="{Binding Inventory.Code, StringFormat='{0}'}" IsEnabled="False" Margin="0,0,0,20" />
-                        <Label Text="Name:"/>
-                        <Entry x:Name="NameEntry" Text="{Binding Inventory.Name, StringFormat='{0}'}" IsEnabled="False" Margin="0,0,0,20" />
-                        <Label Text="Description:"/>
-                        <Editor x:Name="DescriptionEditor" Text="{Binding Inventory.Description, StringFormat='{0}'}" IsEnabled="False" Margin="0,0,0,20" />
-                        <Label Text="Quantity:"/>
-                        <Entry x:Name="QuantityEntry" Text="{Binding Inventory.Quantity, StringFormat='{0}'}" IsEnabled="False" Margin="0,0,0,20" />
-                        <Label Text="Price:"/>
-                        <Entry x:Name="PriceEntry" Text="{Binding Inventory.Price, StringFormat='{0}'}" IsEnabled="False" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Grid.Column="1">
-                        <Button Text="Edit" Margin="10,20,0,20" WidthRequest="100" HeightRequest="30" HorizontalOptions="Start" BackgroundColor="{StaticResource SecondaryMain}" Clicked="toggleInputField" CommandParameter="CodeEntry"/>
-                        <Button Text="Edit" Margin="10,20,0,20" WidthRequest="100" HeightRequest="30" HorizontalOptions="Start" BackgroundColor="{StaticResource SecondaryMain}" Clicked="toggleInputField" CommandParameter="NameEntry"/>
-                        <Button Text="Edit" Margin="10,20,0,20" WidthRequest="100" HeightRequest="30" HorizontalOptions="Start" BackgroundColor="{StaticResource SecondaryMain}" Clicked="toggleInputField" CommandParameter="DescriptionEditor"/>
-                        <Button Text="Edit" Margin="10,20,0,20" WidthRequest="100" HeightRequest="30" HorizontalOptions="Start" BackgroundColor="{StaticResource SecondaryMain}" Clicked="toggleInputField" CommandParameter="QuantityEntry"/>
-                        <Button Text="Edit" Margin="10,20,0,20" WidthRequest="100" HeightRequest="30" HorizontalOptions="Start" BackgroundColor="{StaticResource SecondaryMain}" Clicked="toggleInputField" CommandParameter="PriceEntry"/>
-                    </VerticalStackLayout>
+                <Grid RowDefinitions="auto,auto,auto,auto,auto" RowSpacing="20" Padding="0,40,0,40" HorizontalOptions="Center">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Quantity:"/>
+                            <Entry x:Name="QuantityEntry" Text="{Binding Inventory.Quantity, StringFormat='{0}'}" IsEnabled="False" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label/>
+                            <Button Text="Edit"
+                                    Margin="10,0,0,0"
+                                    WidthRequest="100"
+                                    HeightRequest="30"
+                                    HorizontalOptions="Start"
+                                    BackgroundColor="{StaticResource SecondaryMain}"
+                                    Clicked="toggleInputField"
+                                    CommandParameter="QuantityEntry"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid Grid.Row="1" ColumnDefinitions="*,auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Name:"/>
+                            <Entry x:Name="NameEntry" Text="{Binding Inventory.Name, StringFormat='{0}'}" IsEnabled="False" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label/>
+                            <Button Text="Edit"
+                                    Margin="10,0,0,0"
+                                    WidthRequest="100"
+                                    HeightRequest="30"
+                                    HorizontalOptions="Start"
+                                    BackgroundColor="{StaticResource SecondaryMain}"
+                                    Clicked="toggleInputField"
+                                    CommandParameter="NameEntry"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid Grid.Row="2" ColumnDefinitions="*,auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Description:"/>
+                            <Editor x:Name="DescriptionEditor" Text="{Binding Inventory.Description, StringFormat='{0}'}" IsEnabled="False" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label/>
+                            <Button Text="Edit"
+                                    Margin="10,0,0,0"
+                                    WidthRequest="100"
+                                    HeightRequest="30"
+                                    HorizontalOptions="Start"
+                                    BackgroundColor="{StaticResource SecondaryMain}"
+                                    Clicked="toggleInputField"
+                                    CommandParameter="DescriptionEditor"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid Grid.Row="3" ColumnDefinitions="*,auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Code:"/>
+                            <Entry x:Name="CodeEntry" Text="{Binding Inventory.Code, StringFormat='{0}'}" IsEnabled="False" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label/>
+                            <Button Text="Edit"
+                                    Margin="10,0,0,0"
+                                    WidthRequest="100"
+                                    HeightRequest="30"
+                                    HorizontalOptions="Start"
+                                    BackgroundColor="{StaticResource SecondaryMain}"
+                                    Clicked="toggleInputField"
+                                    CommandParameter="CodeEntry"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid Grid.Row="4" ColumnDefinitions="*,auto">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Price:"/>
+                            <Entry x:Name="PriceEntry" Text="{Binding Inventory.Quantity, StringFormat='{0}'}" IsEnabled="False" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label/>
+                            <Button Text="Edit"
+                                    Margin="10,0,0,0"
+                                    WidthRequest="100"
+                                    HeightRequest="30"
+                                    HorizontalOptions="Start"
+                                    BackgroundColor="{StaticResource SecondaryMain}"
+                                    Clicked="toggleInputField"
+                                    CommandParameter="PriceEntry"/>
+                        </VerticalStackLayout>
+                    </Grid>
                 </Grid>
             </ScrollView>
         </Grid>

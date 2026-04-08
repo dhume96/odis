@@ -1,7 +1,13 @@
 ﻿using Microsoft.Extensions.Logging;
+using Microsoft.Maui.LifecycleEvents;
 using Odis.Data;
 using Odis.ViewModels;
 using Odis.Views;
+#if WINDOWS
+using Microsoft.UI;
+using Microsoft.UI.Windowing;
+using WinRT.Interop;
+#endif
 
 namespace Odis
 {
@@ -36,9 +42,24 @@ namespace Odis
             builder.Services.AddTransient<InventoryDetailsViewModel>();
             builder.Services.AddTransient<InventoryDetailsView>();
 
-#if DEBUG
-            builder.Logging.AddDebug();
-#endif
+            #if DEBUG
+                builder.Logging.AddDebug();
+            #endif
+                builder.ConfigureLifecycleEvents(events =>
+            {
+            #if WINDOWS
+                events.AddWindows(wnd =>
+                {
+                    wnd.OnWindowCreated(window =>
+                    {
+                        var handle = WindowNative.GetWindowHandle(window);
+                        var id = Win32Interop.GetWindowIdFromWindow(handle);
+                        var appWindow = AppWindow.GetFromWindowId(id);
+                        (appWindow.Presenter as OverlappedPresenter)?.Maximize();
+                    });
+                });
+            #endif
+            });
 
             return builder.Build();
         }

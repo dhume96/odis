@@ -45,10 +45,10 @@
                                 <RoundRectangle CornerRadius="15" />
                             </Border.StrokeShape>
                             <Grid ColumnDefinitions="*,2*,3*,*,*" Padding="20">
-                                <Label Text="{Binding Code}" Grid.Column="0"/>
+                                <Label Text="{Binding Code}" TextTransform="Uppercase" Grid.Column="0"/>
                                 <Label Text="{Binding Name}" Grid.Column="1"/>
                                 <Label Text="{Binding Description}" Grid.Column="2"/>
-                                <Label Text="{Binding Price, StringFormat='{0:C}'}" Grid.Column="3"/>
+                                <Label Text="{Binding Price, StringFormat='₡{0:###0.00}'}" Grid.Column="3"/>
                                 <Button ImageSource="view.png" Grid.Column="4" Clicked="navigateToProductDetails" MinimumHeightRequest="45" MaximumHeightRequest="45" WidthRequest="60" HorizontalOptions="Center" />
                             </Grid>
                         </Border>

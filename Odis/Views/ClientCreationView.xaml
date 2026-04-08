@@ -22,10 +22,13 @@
                     <BoxView Grid.Column="2" WidthRequest="40" Color="Transparent" />
                 </Grid>
 
-                <Entry x:Name="CodeEntry" Placeholder="Cedula" />
-                <Entry x:Name="NameEntry" Placeholder="Name" />
+                <Entry x:Name="CedulaEntry" Placeholder="Cedula" />
+                <Entry x:Name="FirstNameEntry" Placeholder="First Name" />
+                <Entry x:Name="LastNameEntry" Placeholder="Last Name" />
                 <Entry x:Name="EmailEntry" Placeholder="Email" />
-                <Entry x:Name="PhoneEntry" Placeholder="Phone Number"  />
+                <Entry x:Name="PhoneEntry" Placeholder="Phone Number" />
+                <DatePicker x:Name="birthDatePicker"
+                            Format="D" />
 
                 <Button Text="Add"
                     Clicked="OnSubmitClicked"
