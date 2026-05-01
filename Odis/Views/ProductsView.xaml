@@ -40,7 +40,7 @@
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Border Stroke="LightGray" StrokeThickness="1">
+                        <Border Stroke="Grey" StrokeThickness="1" BackgroundColor="GhostWhite">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="15" />
                             </Border.StrokeShape>

@@ -27,6 +27,7 @@ public partial class OrderCreationView : TabBarPage
     {
         base.OnAppearing();
         // Your initialization or refresh logic here
+        emptyFields();
         AllProducts = _context.Products.ToList();
         ProductsCollectionList = new ObservableCollection<Product>(AllProducts);
         productsCollection.ItemsSource = ProductsCollectionList;
@@ -61,7 +62,7 @@ public partial class OrderCreationView : TabBarPage
     private void emptyFields()
     {
         ProductsToAdd.Clear();
-        OrderNumberEntry.Text = "";
+        //OrderNumberEntry.Text = "";
         ClientNameEntry.Text = "";
         TotalLabel.Text = "Total: 0";
         PaymentMethodPicker.SelectedIndex = -1;
@@ -119,13 +120,12 @@ public partial class OrderCreationView : TabBarPage
 
     private async void OnCreateOrderClicked(object sender, EventArgs e)
     {
-        string orderNumber = OrderNumberEntry.Text;
+        //string orderNumber = OrderNumberEntry.Text;
         string clientName = ClientNameEntry.Text;
         int paymentMethod = PaymentMethodPicker.SelectedIndex;
         double total = Double.Parse(TotalLabel.Text.Replace("Total: ", ""));
 
-        if (string.IsNullOrWhiteSpace(orderNumber) ||
-            string.IsNullOrWhiteSpace(clientName))
+        if (string.IsNullOrWhiteSpace(clientName))
         {
             await DisplayAlertAsync("Error", "Please fill in all the blanks", "OK");
             return;
@@ -137,16 +137,17 @@ public partial class OrderCreationView : TabBarPage
             return;
         }
 
+        /*
         var orderWithNumber = await _context.Order.FirstOrDefaultAsync(u => u.OrderNumber == orderNumber);
         if (orderWithNumber != null)
         {
             await DisplayAlertAsync("Error", $"Order with number {orderNumber} is already in use, choose another!", "OK");
             return;
         }
+        */
 
         var newOrder = new Order 
         {
-            OrderNumber = orderNumber,
             ClientName = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(clientName.ToLower()),
             PaymentMethod = (PaymentMethod)paymentMethod,
             OrderProduct = ProductsToAdd.ToList(),

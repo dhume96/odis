@@ -16,7 +16,7 @@ public class Order
 {
     public int Id { get; set; }
     public DateTime CreatedDate { get; set; }
-    public string OrderNumber { get; set; }
+    public int OrderNumber { get; set; }
     public string ClientName { get; set; }
     public List<Product> Products { get; set; } = [];
     public List<OrderProduct> OrderProduct { get; set; } = [];

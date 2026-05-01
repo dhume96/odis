@@ -80,7 +80,7 @@
 
                     <ScrollView Grid.Row="1">
                         <VerticalStackLayout Margin="20,20,10,0" Spacing="5">
-                            <Label Text="{Binding Order.OrderNumber, StringFormat='Order Number: {0}'}" FontSize="22"/>
+                            <Label x:Name="orderNumberLabel" Text="{Binding Order.OrderNumber, StringFormat='Order Number: {0}'}" FontSize="22"/>
                             <Label Text="{Binding Order.ClientName, StringFormat='Client Name: {0}'}" FontSize="22"/>
                             <Label Text="{Binding Order.PaymentMethod, StringFormat='Payment Method: {0}'}" FontSize="22"/>
                             <Label Text="{Binding Order.Total, StringFormat='Total: ₡{0:###0.00}'}" FontSize="22"/>

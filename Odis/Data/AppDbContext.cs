@@ -24,8 +24,6 @@ namespace Odis.Data
         {
             string dbPath = Path.Combine(FileSystem.AppDataDirectory, "truthSource.db3");
 
-            Debug.WriteLine(dbPath);
-
             optionsBuilder
                 .UseSqlite($"Filename={dbPath}");
         }

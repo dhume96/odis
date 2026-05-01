@@ -41,11 +41,11 @@
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Border Stroke="LightGray" StrokeThickness="1">
+                        <Border Stroke="Grey" StrokeThickness="1">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="15" />
                             </Border.StrokeShape>
-                            <Grid ColumnDefinitions="*,2*,3*,*,*,*" Padding="20">
+                            <Grid ColumnDefinitions="*,2*,3*,*,*,*" Padding="20" BackgroundColor="GhostWhite">
                                 <Label Text="{Binding Code}" TextTransform="Uppercase" Grid.Column="0"/>
                                 <Label Text="{Binding Name}" Grid.Column="1"/>
                                 <Label Text="{Binding Description}" Grid.Column="2"/>

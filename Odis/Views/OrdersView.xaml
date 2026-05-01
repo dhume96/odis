@@ -41,7 +41,10 @@
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
+                        <!--  
                         <Border Stroke="Grey" StrokeThickness="1" BackgroundColor="{Binding ., Converter={StaticResource OrderStatusBGConv}}">
+                        -->
+                        <Border Stroke="Grey" StrokeThickness="1" BackgroundColor="GhostWhite">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="15" />
                             </Border.StrokeShape>

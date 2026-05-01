@@ -94,7 +94,7 @@
                     <Grid Grid.Row="4" ColumnDefinitions="*,auto">
                         <VerticalStackLayout Grid.Column="0">
                             <Label Text="Price:"/>
-                            <Entry x:Name="PriceEntry" Text="{Binding Inventory.Quantity, StringFormat='{0}'}" IsEnabled="False" />
+                            <Entry x:Name="PriceEntry" Text="{Binding Inventory.Price, StringFormat='{0}'}" IsEnabled="False" />
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="1">
                             <Label/>
